@@ -11,6 +11,10 @@ Some factions adapt [Novigrad Tavern's](https://www.ebay.com/usr/novigrad_tavern
 
 ## 🚀 Improvements
 
+#### 🌐 Multi-Language Support & Spanish Localization (New)
+* **Centralized Translation System (`translations.js`):** Implemented a modular localization architecture that decouples UI, card names, quotes, abilities, and faction descriptions from the core game logic, making it easy to add new languages.
+* **Full Spanish Support (EN / ES):** Added a real-time language switcher (`EN` / `ES`) across menus, deck builder, card previews, in-game notifications, and end-game screens.
+
 #### 🛡️ New Factions v5.0
 * **Ofir:** This faction includes some card designs and abilities from [Novigrad Tavern](https://www.ebay.com/usr/novigrad_tavern) and [Gwent-electron](https://github.com/camerensmith/gwent-electron), sticking to character card designs based on The Witcher lore, specifically characters from the comic *The Witcher: Of Flesh and Flame*. Additionally, new abilities and various runes were incorporated that will make the gameplay more interesting.
 * **Novigrad:** This faction is based on the great work of Gwent-electron, but changing or incorporating character cards from Novigrad and removing those that do not belong there. In addition, new abilities were added, and several mechanics from other factions were recycled and adapted for this deck. This completely reworks the visual identity of the deck with a curated list of high-quality character cards that strictly belong to the Novigrad lore.
