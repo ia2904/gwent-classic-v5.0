@@ -4,7 +4,7 @@ A browser remake of the original Gwent minigame from The Witcher 3: Wild Hunt. <
 
 Some factions adapt [Novigrad Tavern's](https://www.ebay.com/usr/novigrad_tavern) card designs (with some differences) but with a much deeper balance redesign. Card abilities have been tweaked to offer more complexity, and two brand-new factions have been added: Ofir and Novigrad.
 
-> 🌐 **Languages / Idiomas:** English | Español *(Switch languages anytime in-game using the **EN / ES** button)*
+🌐 **Languages / Idiomas:** English | Español *(Switch languages anytime in-game using the **EN / ES** button)*
 
 ## Screenshots
 <img width="45%" alt="gameplay 1" src="https://github.com/user-attachments/assets/e5fa4ae3-f549-4eba-9549-e6803ac9e335" />
