@@ -71,9 +71,11 @@
                     <span class="letra-grande">G</span>WEN<span class="letra-grande">T</span>
                 </span>
                 <br />
-                <font id="load_text">Loading v5.0...</font>
-                <button class="start-game_class" id="button_start" style="display:none">LET'S PLAY</button>
-                <div id="version_text">v5.0</div>
+<font id="load_text" data-i18n="loading">Loading v5.0...</font>
+<button class="start-game_class" id="button_start" style="display:none" data-i18n="lets_play">LET'S PLAY</button>
+<button class="start-game_class lang-toggle-btn" onclick="toggleLanguage()" style="margin-top: 10px; font-size: 0.6em; border-radius: 1vw;">🌐 ES</button>
+<div id="version_text">v5.0</div>
+
             </div>
         </div>
     </div>
@@ -96,7 +98,7 @@
 							<div></div>
 						</div>
 					</div>
-					<div id="name-op" class="name">Opponent</div>
+<div id="name-op" class="name" data-i18n="opponent">Opponent</div>
 					<div id="deck-name-op" class="deck-name"></div>
 					<div id="hand-count-op" class="hand-count">6</div>
 					<div id="gem1-op" class="gem gem-on bg-contain"></div>
@@ -104,12 +106,13 @@
 					<div id="score-total-op" class="score-total">
 						<div class="center">0</div>
 					</div>
-					<div id="passed-op">Passed</div>
+<div id="passed-op" data-i18n="passed">Passed</div>
 				</section>
 				<div id = "weather" class = "card-container"></div>
         <div id="arrangementWindow" class="hide">
-            <div id="arrangementWindow-title">Board arrangement enabled</div>
-            <div id="arrangementWindow-movesTitle">Moves left:</div>
+<div id="arrangementWindow-title" data-i18n="arrangement_title">Board arrangement enabled</div>
+<div id="arrangementWindow-movesTitle" data-i18n="arrangement_moves">Moves left:</div>
+
             <div id="arrangementWindow-counter">4</div>
             <div id="arrangementWindow-button" alt="End rearrangement">✓</div>
         </div>
@@ -122,7 +125,7 @@
 							<div></div>
 						</div>
 					</div>
-					<div id = "passed-me">Passed</div>
+<div id="passed-me" data-i18n="passed">Passed</div>
 					<div id = "hand-count-me" class = "hand-count">5</div>
 					<div id = "gem1-me" class = "gem gem-on bg-contain"></div>
 					<div id = "gem2-me" class = "gem gem-on bg-contain"></div>
@@ -138,8 +141,8 @@
 						<div></div>
 					</div>
 				</div>
-				<div id = "pass-button" class = "center pulse">Pass</div>
-<div id = "giveup-button" class = "center pulse">Give up</div>
+<div id="pass-button" class="center pulse" data-i18n="pass_btn">Pass</div>
+<div id="giveup-button" class="center pulse" data-i18n="giveup_btn">Give up</div>
 			</section>
 			<section id = "panel-mid" class = "panel">
 				<section id = "field-op" class = "field">
@@ -222,15 +225,15 @@
        			</section>
       <section id="deck-sorter" class="hide">
           <div class="drop-container">
-              <div id="deck-sorter-title">Reorder cards in deck</div>
-              <div class="drop-targets" id="drop-bank">
-                  <div class="drop-line-title">Bank</div>
-              </div>
+<div id="deck-sorter-title" data-i18n="sorter_title">Reorder cards in deck</div>
+<div class="drop-targets" id="drop-bank">
+    <div class="drop-line-title" data-i18n="sorter_bank">Bank</div>
+</div>
               <div class="drop-targets" id="drop-deck-top">
-                  <div class="drop-line-title">Deck top</div>
+<div class="drop-line-title" data-i18n="sorter_top">Deck top</div>
               </div>
               <div class="drop-targets" id="drop-deck-bottom">
-                  <div class="drop-line-title">Deck bottom</div>
+<div class="drop-line-title" data-i18n="sorter_bottom">Deck bottom</div>
               </div>
           </div>
       </section>
@@ -275,27 +278,28 @@
 					<tbody>
 						<tr>
 							<th colspan = "2"></th>
-							<th>Round 1</th>
-							<th>Round 2</th>
-							<th>Round 3</th>
+<th data-i18n="round_1">Round 1</th>
+<th data-i18n="round_2">Round 2</th>
+<th data-i18n="round_3">Round 3</th>
 						</tr>
 						<tr>
-							<th colspan = "2">You</th>
+<th colspan="2" data-i18n="you">You</th>
+
 							<td>0</td>
 							<td>0</td>
 							<td>0</td>
 						</tr>
 						<tr>
-							<th colspan = "2">Opponent</th>
+<th colspan="2" data-i18n="opponent">Opponent</th>
 							<td>0</td>
 							<td>0</td>
 							<td>0</td>
 						</tr>
 					</tbody>
 				</table>
-				<p class = "hide">The battle cannot end in a draw. You can play a rematch using the same decks or surrender.</p>
-				<button>Customize</button>
-				<button>Replay</button>
+<p class="hide" data-i18n="draw_msg">The battle cannot end in a draw. You can play a rematch using the same decks or surrender.</p>
+<button data-i18n="customize_btn">Customize</button>
+<button data-i18n="replay_btn">Replay</button>
 			</section>
 			<section id = "deck-selector"></section>
 		</main>
@@ -303,11 +307,12 @@
             <div id="faction-title" class="center">
                 <h1></h1>
             </div>
-            <div id="site-links">
-                <a href="rules.html" target="_blank">Rules of Gwent</a>
-            </div>
+<div id="site-links">
+    <a href="rules.html" target="_blank" data-i18n="rules_link">Rules of Gwent</a>
+</div>
 <div id="update-link">
-    <a href="https://github.com/ia2904/gwent-classic-v5.0/releases" target="_blank">Releases</a>
+    <a class="lang-toggle-btn" onclick="toggleLanguage()" style="margin-right: 15px; cursor: pointer; font-weight: bold;">🌐 ES</a>
+    <a href="https://github.com/ia2904/gwent-classic-v5.0/releases" target="_blank" data-i18n="releases_link">Releases</a>
 </div>
             <p id="faction-description"></p>
 
@@ -317,64 +322,66 @@
     <span id="vibration-status" style="color: #2ecc71; margin-left: 5px; font-weight: bold;">ON</span>
 </a>
 
-<a id="select-board" class="deck-options">Select Board</a>
+<a id="select-board" class="deck-options" data-i18n="select_board">Select Board</a>
 <div id="board-carousel" class="board-carousel" style="display:none;">
     <button id="prev-board" class="hover_un">◀</button>
     <div id="board-preview"></div>
     <button id="next-board" class="hover_un">▶</button>
 </div>
 
-<a id="select-deck" class="deck-options">Select Own Deck</a>
-<a id="change-faction" class="deck-options">Change Faction</a>
-<a id="select-op-deck" class="deck-options">Select Opponent Deck</a>
-<span id="op-deck-name" class="deck-options">Random deck</span>
+<a id="select-deck" class="deck-options" data-i18n="select_deck">Pre-built Decks</a>
+<a id="change-faction" class="deck-options" data-i18n="change_faction">Change Faction</a>
+<a id="select-op-deck" class="deck-options" data-i18n="select_op_deck">Select Opponent Deck</a>
+<span id="op-deck-name" class="deck-options" data-i18n="random_deck">Random deck</span>
+
 
 <!-- MANAGE DECK -->
 <div id="manage-deck-container" class="deck-options">
-    <a id="manage-deck-btn" onclick="toggleManageDeck()">Manage Deck</a>
+    <a id="manage-deck-btn" onclick="toggleManageDeck()" data-i18n="manage_deck">Manage Deck</a>
     
     <!-- SUBMENÚ DESPLEGABLE -->
     <div id="manage-deck-submenu" class="submenu-horizontal-below">
         <label id="upload-deck" class="submenu-item">
             <input type="file" id="add-file" value="Import" style="display:none;" />
-            Import
+            <span data-i18n="import_deck">Import</span>
         </label>
-        <a id="download-deck" class="submenu-item">Export</a>
+        <a id="download-deck" class="submenu-item" data-i18n="export_deck">Export</a>
         <a id="download-json" style="display:none;"></a>
-        <a id="save-internal-deck" class="submenu-item">Save</a>
-        <a id="load-internal-deck" class="submenu-item">Load</a>
-<a id="load-op-internal-deck" class="submenu-item">Load Enemy</a>
+        <a id="save-internal-deck" class="submenu-item" data-i18n="save_deck">Save</a>
+        <a id="load-internal-deck" class="submenu-item" data-i18n="load_deck">Load</a>
+<a id="load-op-internal-deck" class="submenu-item" data-i18n="load_enemy">Load Enemy</a>
     </div>
 </div>
 
-            <h2 id="card-bank-title" class="card-contianer-title">Card Collection</h2>
-            <h2 id="card-deck-title" class="card-contianer-title">Cards in Deck</h2>
+            <h2 id="card-bank-title" class="card-contianer-title" data-i18n="card_collection">Card Collection</h2>
+            <h2 id="card-deck-title" class="card-contianer-title" data-i18n="cards_in_deck">Cards in Deck</h2>
             <div id="card-bank" class="card-array"></div>
             <div id="card-deck" class="card-array"></div>
             <div id="card-leader">
-                <p>Leader</p>
+                <p data-i18n="leader">Leader</p>
                 <div></div>
             </div>
             <div id="deck-stats">
-                <p>Total cards in deck</p>
+                <p data-i18n="stat_total_cards">Total cards in deck</p>
                 <p>0</p>
-                <p>Number of Unit Cards</p>
+                <p data-i18n="stat_unit_cards">Number of Unit Cards</p>
                 <p>0</p>
-                <p>Special Cards</p>
+                <p data-i18n="stat_special_cards">Special Cards</p>
                 <p>0/10</p>
-                <p>Total Unit Card Strength</p>
+                <p data-i18n="stat_total_strength">Total Unit Card Strength</p>
                 <p>0</p>
-                <p>Hero Cards</p>
+                <p data-i18n="stat_hero_cards">Hero Cards</p>
                 <p>0</p>
             </div>
-            <button id="start-game" class="start-game_class">Start game</button>
-            <button id="start-ai-game" class="start-game_class">Start AI game</button>
-            <button id="start-pvp-game" class="start-game_class">Start PvP game</button>
+            <button id="start-game" class="start-game_class" data-i18n="start_game">Start game</button>
+            <button id="start-ai-game" class="start-game_class" data-i18n="start_ai_game">Start AI game</button>
+            <button id="start-pvp-game" class="start-game_class" data-i18n="start_pvp_game">Start PvP game</button>
         </section>
 		<div id="toggle-music" class="center music-customization" style="display:none; cursor:default !important; display: flex; gap: 8px; align-items: center;">
     <span id="btn-play" style="font-size: 0.8em;">♫</span>
     <span id="btn-skip" style="font-size: 0.6em;">⏭</span>
 </div>
+<script type = "text/javascript" src = "translations.js"></script>
 		<script type = "text/javascript" src = "cards.js"></script>
 		<script type = "text/javascript" src = "decks.js"></script>
 		<script type = "text/javascript" src = "abilities.js"></script>

@@ -1307,7 +1307,12 @@ class Player {
                 let card = this.forcedActions.splice(0, 1)[0];
                 ui.showPreviewVisuals(card);
                 // Ask if the player wants to play the card or pass
-                let c = await ui.popup("Play card [E]", (p) => p.choice = true, "Pass [Q]", (p) => p.choice = false, "Play card or pass?", "You are forced to play this card or pass for this round, which option do you choose?");
+                let c = await ui.popup(
+                    getUIText("gw_forced_play_btn", "Play card [E]"), (p) => p.choice = true,
+                    getUIText("gw_forced_pass_btn", "Pass [Q]"), (p) => p.choice = false,
+                    getUIText("gw_forced_title", "Play card or pass?"),
+                    getUIText("gw_forced_desc", "You are forced to play this card or pass for this round, which option do you choose?")
+                );
                 ui.enablePlayer(true);
                 if (c) {
                     document.getElementById("click-background").classList.add("noclick");
@@ -1635,7 +1640,13 @@ async playDecoration(card) {
     async activateFactionAbility() {
         let factionData = factions[this.deck.faction];
         if (factionData.activeAbility && this.factionAbilityUses > 0) {
-            await ui.popup("Use faction ability [E]", () => this.useFactionAbility(), "Cancel [Q]", () => this.escapeFactionAbility(), "Would you like to use your faction ability?", "Faction ability: " + factionData.description);
+            const fDesc = (typeof getFactionText === "function") ? getFactionText(this.deck.faction).description : factionData.description;
+            await ui.popup(
+                getUIText("gw_faction_use_btn", "Use faction ability [E]"), () => this.useFactionAbility(),
+                getUIText("gw_faction_cancel_btn", "Cancel [Q]"), () => this.escapeFactionAbility(),
+                getUIText("gw_faction_title", "Would you like to use your faction ability?"),
+                getUIText("gw_faction_desc", "Faction ability: {desc}", { desc: fDesc })
+            );
         }
         return;
     }
@@ -3027,7 +3038,7 @@ tocar("coin", false);
     }
 
     // Allows the player to swap out up to two cards from their iniitial hand
-        async initialRedraw() {
+    async initialRedraw() {
         // Handle Novigrad faction ability: allows 1 extra redraw
         const novigradRedraws = {
             me: player_me.deck.faction === "novigrad" ? 1 : 0,
@@ -3062,26 +3073,33 @@ tocar("coin", false);
             // player vs player - both have a redraw - player 1 first
             if (this.mode === 3) {
                 if (player_me.leader.key === "sc_francesca_daisy") {
-                    await ui.queueCarousel(player_me.hand, myCount, async (c, i) => await board.toDeck(c.cards[i], c), c => true, true, false, "Player 1 - Choose " + myCount +" cards to put back to deck.");
+                    const msg1 = getUIText("redraw_p1_put_back", "Player 1 - Choose " + myCount + " cards to put back to deck.", { n: myCount });
+                    await ui.queueCarousel(player_me.hand, myCount, async (c, i) => await board.toDeck(c.cards[i], c), c => true, true, false, msg1);
                 } else {
-                    await ui.queueCarousel(player_me.hand, myCount, async (c, i) => await player_me.deck.swap(c, c.removeCard(i)), c => true, true, true, "Player 1 - Choose up to " + myCount +" cards to redraw.");
+                    const msg2 = getUIText("redraw_p1_swap", "Player 1 - Choose up to " + myCount + " cards to redraw.", { n: myCount });
+                    await ui.queueCarousel(player_me.hand, myCount, async (c, i) => await player_me.deck.swap(c, c.removeCard(i)), c => true, true, true, msg2);
                 }
                 if (player_op.leader.key === "sc_francesca_daisy") {
-                    await ui.queueCarousel(player_op.hand, opCount, async (c, i) => await board.toDeck(c.cards[i], c), c => true, true, false, "Player 2 - Choose " + opCount +" cards to put back to deck.");
+                    const msg3 = getUIText("redraw_p2_put_back", "Player 2 - Choose " + opCount + " cards to put back to deck.", { n: opCount });
+                    await ui.queueCarousel(player_op.hand, opCount, async (c, i) => await board.toDeck(c.cards[i], c), c => true, true, false, msg3);
                 } else {
-                    await ui.queueCarousel(player_op.hand, opCount, async (c, i) => await player_op.deck.swap(c, c.removeCard(i)), c => true, true, true, "Player 2 - Choose up to " + opCount +" cards to redraw.");
+                    const msg4 = getUIText("redraw_p2_swap", "Player 2 - Choose up to " + opCount + " cards to redraw.", { n: opCount });
+                    await ui.queueCarousel(player_op.hand, opCount, async (c, i) => await player_op.deck.swap(c, c.removeCard(i)), c => true, true, true, msg4);
                 }
             } else {
                 if (player_me.leader.key === "sc_francesca_daisy") {
-                    await ui.queueCarousel(player_me.hand, myCount, async (c, i) => await board.toDeck(c.cards[i], c), c => true, true, false, "Choose " + myCount +" cards to put back to deck.");
+                    const msg5 = getUIText("redraw_put_back", "Choose " + myCount + " cards to put back to deck.", { n: myCount });
+                    await ui.queueCarousel(player_me.hand, myCount, async (c, i) => await board.toDeck(c.cards[i], c), c => true, true, false, msg5);
                 } else {
-                    await ui.queueCarousel(player_me.hand, myCount, async (c, i) => await player_me.deck.swap(c, c.removeCard(i)), c => true, true, true, "Choose up to " + myCount +" cards to redraw.");
+                    const msg6 = getUIText("redraw_swap", "Choose up to " + myCount + " cards to redraw.", { n: myCount });
+                    await ui.queueCarousel(player_me.hand, myCount, async (c, i) => await player_me.deck.swap(c, c.removeCard(i)), c => true, true, true, msg6);
                 }
             }
             ui.enablePlayer(false);
         }
         game.startRound();
     }
+
 
         async startRound(verdict = false) {
         this.roundCount++;
@@ -3448,7 +3466,8 @@ if (!ab) continue;
             this.desc += "</p>";
         }
         if (this.hero)
-            this.desc += "<p><b>Hero:</b> " + ability_dict["hero"].description + "</p>";
+            this.desc += "<p><br><b>Hero:</b> " + ability_dict["hero"].description + "</p>";
+
 
         this.elem = this.createCardElem(this);
         this.faceUpElem = this.elem;
@@ -4751,7 +4770,7 @@ let row = this.lastRow;
         this.lastRow = null;
     }
 
-      // Sets up description window for a card
+    // Sets up description window for a card
     setDescription(card, desc) {
         if (card.hero || (card.row && card.row.includes("agile")) || card.abilities.length > 0 || card.faction === "faction") {
             desc.classList.remove("hide");
@@ -4771,7 +4790,6 @@ let row = this.lastRow;
                 desc.children[0].style.backgroundImage = "";
             else if (card.row === "leader")
                 desc.children[0].style.backgroundImage = iconURL("deck_shield_" + card.faction);
-            
             else if (str === "white_frost" || str === "biting_frost" || str === "impenetrable_fog" || str === "torrential_rain" || str === "skellige_storm" || str === "clear_weather" || str === "spider_web" || str === "tse_tse" || str === "dragon_wrath")
                 desc.children[0].style.backgroundImage = "";
             else if (str && str !== "")
@@ -4779,12 +4797,51 @@ let row = this.lastRow;
             else
                 desc.children[0].style.backgroundImage = "";
 
-            desc.children[1].innerHTML = card.desc_name;
-            desc.children[2].innerHTML = card.desc;
+            if (currentLang === 'es' && card.faction !== "faction" && !card.isPremadeDeck) {
+                let abKey = (card.abilities && card.abilities.length > 0) ? card.abilities[card.abilities.length - 1] : ((card.row && card.row.includes("agile")) ? card.row : "");
+                if (abKey === "cerys") abKey = "muster";
+                if (abKey.startsWith("avenger")) abKey = "avenger";
+
+                let abText = (typeof getAbilityText === "function" && abKey) ? getAbilityText(abKey, card.faction) : null;
+
+                if (card.row === "leader") {
+                    desc.children[1].innerHTML = TRANSLATIONS.es.ui.leader_ability || "Habilidad de Líder";
+                    desc.children[2].innerHTML = (abText && abText.description) ? abText.description : card.desc;
+                } else {
+                    desc.children[1].innerHTML = (abText && abText.name) ? abText.name : card.desc_name;
+
+                    let keys = [];
+                    if (card.row && card.row.includes("agile")) keys.push(card.row);
+                    if (card.abilities && card.abilities.length > 0) keys.push(...card.abilities);
+                    if (card.hero) keys.push("hero");
+
+                    let lines = keys.map(k => {
+                        let normK = (k === "cerys") ? "muster" : (k.startsWith("avenger") ? "avenger" : k);
+                        let t = (typeof getAbilityText === "function") ? getAbilityText(normK, card.faction) : null;
+                        if (!t || !t.description) return "";
+                        return (keys.length > 1 && t.name) ? `<b>${t.name}:</b> ${t.description}` : t.description;
+                    }).filter(Boolean);
+
+                    desc.children[2].innerHTML = lines.length > 0 ? lines.join("<br>") : card.desc;
+                }
+            } else {
+                desc.children[1].innerHTML = card.desc_name;
+                desc.children[2].innerHTML = card.desc;
+            }
+
+
+            if (card.row === "leader" && !card.isPremadeDeck) {
+                desc.children[2].innerHTML = desc.children[2].innerHTML
+                    .replace(/<\/?p>/gi, "")
+                    .replace(/<b>\s*(Habilidad de Líder|Leader ability):\s*<\/b>\s*/gi, "")
+                    .replace(/^(Habilidad de Líder|Leader ability):\s*/i, "")
+                    .trim();
+            }
         } else {
             desc.classList.add("hide");
         }
     }
+
 
 
     // Displayed a timed notification to the client
@@ -4852,11 +4909,33 @@ navigator.vibrate(50);
         for (var x in guia2) temSom[temSom.length] = x;
         var som = temSom.indexOf(name) > -1 ? guia2[name] : name == "round-start" && game.roundHistory.length == 0 ? "round1_start" : "";
         if (som != "") tocar(som, false);
- var textoNotif = guia1["notif-" + name];
-        if (!textoNotif) return;
-        this.notif_elem.children[0].id = "notif-" + name;
-        this.notif_elem.children[0].style.backgroundImage = name == "op-leader" ? "url(img/icons/notif_" + player_op.deck.faction + ".png)" : "";
-                var textoNotif = guia1[this.notif_elem.children[0].id] || "Action not allowed";
+        var elIdNotif = "notif-" + name;
+        var textoNotif = (currentLang === 'es' && TRANSLATIONS.es.notifications[elIdNotif]) ? TRANSLATIONS.es.notifications[elIdNotif] : (guia1[elIdNotif] || "Action not allowed");
+        
+        if (!guia1[elIdNotif]) return;
+        
+                if (this.notif_elem.children && this.notif_elem.children[0]) {
+            var nodoHijo = this.notif_elem.children[0];
+            nodoHijo.id = elIdNotif;
+            nodoHijo.style.backgroundImage = name == "op-leader" ? "url(img/icons/notif_" + player_op.deck.faction + ".png)" : "";
+            
+            var estiloTraduccion = document.getElementById('gwent-lang-styles');
+            if (!estiloTraduccion) {
+                estiloTraduccion = document.createElement('style');
+                estiloTraduccion.id = 'gwent-lang-styles';
+                document.head.appendChild(estiloTraduccion);
+            }
+
+            if (currentLang === 'es') {
+                estiloTraduccion.innerHTML = '#' + elIdNotif + '::after { content: "' + textoNotif + '" !important; }';
+                nodoHijo.textContent = ""; 
+            } else {
+                estiloTraduccion.innerHTML = '';
+                nodoHijo.textContent = "";
+            }
+        }
+
+
         var caracteres = textoNotif.length;
         var palavras = textoNotif.split(" ").length;
         duration = parseInt(0.7454878 * Math.max(parseInt((1e3 / 17) * caracteres), parseInt((6e4 / 300) * palavras)) + 211.653152) + 1;
@@ -5366,13 +5445,21 @@ navigator.vibrate(50);
         player.endturn_action = async () => {
             player.endturn_action = null;
         }
-        ui.helper.showMessage("Select a card on your side of the board.");
+        ui.helper.showMessage(getUIText("gw_select_card_board", "Select a card on your side of the board."));
         this.enablePlayer(true);
     }
 
+
     async editCardPower(card) {
         ui.helper.hide();
-        let newValue = await this.numberPopup(card.power, 0, 999, null, "Select a new base power", "Select the new base power (before other effects) for the selected card. Currently: " + String(card.power));
+        let newValue = await this.numberPopup(
+            card.power,
+            0,
+            999,
+            null,
+            getUIText("gw_edit_power_title", "Select a new base power"),
+            getUIText("gw_edit_power_desc", "Select the new base power (before other effects) for the selected card. Currently: {n}", { n: String(card.power) })
+        );
         if (!card.originalBasePower)
             card.originalBasePower = card.basePower;
         card.basePower = newValue;
@@ -5385,6 +5472,7 @@ navigator.vibrate(50);
         card.holder.endTurn(true);
     }
 }
+
 
 var fimC = false;
 
@@ -5462,7 +5550,8 @@ Carousel.curr.cancel(); }, false);
         fimC = false;
         setTimeout(function () {
             var label = document.getElementById("carousel_label");
-            if (label.innerText.indexOf("redraw") > -1 && label.className.indexOf("hide") == -1) tocar("game_start", false);
+            var isRedraw = label.innerText.indexOf("redraw") > -1 || label.innerText.indexOf("cambiar") > -1;
+            if (isRedraw && label.className.indexOf("hide") == -1) tocar("game_start", false);
         }, 50);
     }
 
@@ -5484,7 +5573,8 @@ Carousel.curr.cancel(); }, false);
         // In case of multiple selections, we only do action if not already selected
         if (this.selection.indexOf(this.indices[this.index]) < 0) {
             var label = document.getElementById("carousel_label");
-            if (label.innerText.indexOf("redraw") > -1 && label.className.indexOf("hide") == -1) {
+            var isRedraw = label.innerText.indexOf("redraw") > -1 || label.innerText.indexOf("cambiar") > -1;
+            if (isRedraw && label.className.indexOf("hide") == -1) {
                 tocar("redraw", false);
             } else {
                 this.selection.push(this.indices[this.index]);
@@ -5495,8 +5585,9 @@ Carousel.curr.cancel(); }, false);
             if (this.count <= 0)
                 ui.enablePlayer(false);
             // For redraw, we run the action right away
-            if (label.innerText.indexOf("redraw") > -1 && label.className.indexOf("hide") == -1)
+            if (isRedraw && label.className.indexOf("hide") == -1)
                 await this.action(this.container, this.indices[this.index]);
+
             if (this.isLastSelection() && !this.cancelled) {
                 this.exit();
                 this.selection.map(async s => await this.action(this.container, s));
@@ -5592,11 +5683,12 @@ Carousel.curr.cancel(); }, false);
                     document.body.appendChild(factionOverlayBanner);
                 }
 
-                if (factionId && factions[factionId]) {
-                    let cleanName = factions[factionId]["name"] || activeCard.name || factionId;
-                    factionOverlayBanner.querySelector(".banner-faction-name-inline").innerText = cleanName;
-                    factionOverlayBanner.querySelector(".banner-faction-ability-row").innerHTML = factions[factionId]["description"];
-                    
+if (factionId && factions[factionId]) {
+    let fText = getFactionText(factionId);
+    let cleanName = fText.name || activeCard.name || factionId;
+    factionOverlayBanner.querySelector(".banner-faction-name-inline").innerText = cleanName;
+    factionOverlayBanner.querySelector(".banner-faction-ability-row").innerHTML = fText.description;
+
                     let upperShield = factionOverlayBanner.querySelector(".banner-faction-shield-inline");
                     if (upperShield) {
                         upperShield.style.backgroundImage = `url('img/icons/deck_shield_${factionId}.png')`;
@@ -5611,9 +5703,9 @@ Carousel.curr.cancel(); }, false);
             let oldH1 = this.desc.querySelector("h1");
             if (oldH1) {
                 oldH1.style.setProperty("display", "block", "important"); 
-                if (isLeaderMenu) {
-                    oldH1.innerText = "Leader Ability"; 
-                }
+if (isLeaderMenu) {
+    oldH1.innerText = TRANSLATIONS[currentLang]?.ui?.leader_ability || "Leader Ability"; 
+}
             }
             
             let oldShieldDiv = this.desc.querySelector("div");
@@ -5623,8 +5715,9 @@ Carousel.curr.cancel(); }, false);
 
             let pAbajo = this.desc.querySelector("p");
             if (pAbajo) {
-                pAbajo.innerHTML = pAbajo.innerHTML.replace(/<p><b>leader\s+ability:<\/b>\s*<\/p>|<b>leader\s+ability:<\/b>|leader\s+ability:/i, "").trim();
+                pAbajo.innerHTML = pAbajo.innerHTML.replace(/<\/?p>|<b>\s*(leader\s+ability|habilidad\s+de\s+líder):\s*<\/b>\s*|(leader\s+ability|habilidad\s+de\s+líder):\s*/gi, "").trim();
             }
+
 
             let zoomToggleBtn = document.getElementById("gwent-fixed-zoom-toggle");
             if (zoomToggleBtn) {
@@ -5748,7 +5841,7 @@ class NumberValuePopup {
         main.children[0].innerHTML = header ? header : "";
         main.children[1].innerHTML = description ? description : "";
         this.numberElem = document.getElementById("number-popup-value");
-        main.children[2].children[1].innerHTML = "Done";
+        main.children[2].children[1].innerHTML = getUIText("gw_done_btn", "Done");
 
         this.numberElem.setAttribute("value", value);
         this.numberElem.value = value;
@@ -6045,14 +6138,17 @@ document.getElementById("load-op-internal-deck").addEventListener("click", () =>
             return false;
         if (!silent) {
             tocar("warning", false);
-            if (!confirm("Changing factions will clear the current deck. Continue? ")) {
+            const confirmMsg = TRANSLATIONS[currentLang]?.ui?.confirm_change_faction || "Changing factions will clear the current deck. Continue? ";
+            if (!confirm(confirmMsg)) {
                 tocar("warning", false);
                 return false;
             }
         }
-        this.elem.getElementsByTagName("h1")[0].innerHTML = factions[faction_name].name;
+        const fText = getFactionText(faction_name);
+        this.elem.getElementsByTagName("h1")[0].innerHTML = fText.name;
         this.elem.getElementsByTagName("h1")[0].style.backgroundImage = iconURL("deck_shield_" + faction_name);
-        document.getElementById("faction-description").innerHTML = factions[faction_name].description;
+        document.getElementById("faction-description").innerHTML = fText.description;
+
 
         this.leaders =
             Object.keys(card_dict).map(cid => ({
@@ -6279,14 +6375,16 @@ makePreview(index, num, container_elem, cards) {
     selectFaction() {
         let container = new CardContainer();
         container.cards = Object.keys(factions).map(f => {
+            const fText = getFactionText(f);
             return {
                 abilities: [f],
                 filename: f,
-                desc_name: factions[f].name,
-                desc: factions[f].description,
+                desc_name: fText.name,
+                desc: fText.description,
                 faction: "faction"
             };
         });
+
         let index = container.cards.reduce((a, c, i) => c.filename === this.faction ? i : a, 0);
         ui.queueCarousel(container, 1, (c, i) => {
             let change = this.setFaction(c.cards[i].filename);
@@ -6357,9 +6455,9 @@ makePreview(index, num, container_elem, cards) {
         openFullscreen();
         let warning = "";
         if (this.stats.units < 22)
-            warning += "Your deck must have at least 22 unit cards. \n";
+            warning += getUIText("gw_err_min_units", "Your deck must have at least 22 unit cards.") + "\n";
         if (this.stats.special > 10)
-            warning += "Your deck must have no more than 10 special cards. \n";
+            warning += getUIText("gw_err_max_specials", "Your deck must have no more than 10 special cards.") + "\n";
         if (warning != "") {
             return aviso(warning);
         }
@@ -6378,6 +6476,7 @@ makePreview(index, num, container_elem, cards) {
                 count: c[1]
             }));
 
+
             let leaders = Object.keys(card_dict).map(cid => {
                 return {
                     index: cid,
@@ -6387,24 +6486,27 @@ makePreview(index, num, container_elem, cards) {
             this.start_op_deck.leader = leaders[randomInt(leaders.length)];
         }
 
+        const p1Name = getUIText("gw_player_1", "Player 1");
+        const p2Name = getUIText("gw_player_2", "Player 2");
+
         if (game.mode === 1) {
-            player_me = new Player(0, "Player 1", me_deck, false);
-            player_op = new Player(1, "Player 2", this.start_op_deck, true);
+            player_me = new Player(0, p1Name, me_deck, false);
+            player_op = new Player(1, p2Name, this.start_op_deck, true);
         } else if (game.mode === 2) {
             // AI vs AI
-            player_me = new Player(0, "Player 1", me_deck, true);
-            player_op = new Player(1, "Player 2", this.start_op_deck, true);
+            player_me = new Player(0, p1Name, me_deck, true);
+            player_op = new Player(1, p2Name, this.start_op_deck, true);
         } else {
             // PVP
-            player_me = new Player(0, "Player 1", me_deck, false);
-            player_op = new Player(1, "Player 2", this.start_op_deck, false);
+            player_me = new Player(0, p1Name, me_deck, false);
+            player_op = new Player(1, p2Name, this.start_op_deck, false);
         }
-
 
         this.elem.classList.add("hide");
         tocar("game_opening", false);
         game.startGame();
     }
+
 
     // Converts the current deck to a JSON string
     deckToJSON() {
@@ -6421,14 +6523,24 @@ makePreview(index, num, container_elem, cards) {
         let container = new CardContainer();
         container.cards = Object.values(premade_deck).map(d => {
             let deck = d;
+            let leaderAbilityKey = card_dict[deck["leader"]]["ability"];
+            let abilityDesc = (typeof getAbilityText === "function")
+                ? getAbilityText(leaderAbilityKey, deck["faction"]).description
+                : ability_dict[leaderAbilityKey].description;
+            let leaderLabel = TRANSLATIONS[currentLang]?.ui?.leader_ability || "Leader ability";
+            let factionTitle = (typeof getFactionText === "function")
+                ? (getFactionText(deck["faction"]).name || deck["title"])
+                : deck["title"];
+
             return {
-                abilities: [deck["faction"]],
+                abilities: [leaderAbilityKey],
                 name: card_dict[deck["leader"]]["name"],
                 row: "leader",
                 filename: card_dict[deck["leader"]]["filename"],
-                desc_name: deck["title"],
-                desc: /* "<p><b>Faction ability:</b> " + factions[deck["faction"]]["description"] + */ "</p><p><b>Leader ability:</b> " + ability_dict[card_dict[deck["leader"]]["ability"]].description + "</p>", /* <p><b>Deck description:</b> " + deck["description"], */
-                faction: deck["faction"]
+                desc_name: factionTitle,
+                desc: "</p><p><b>" + leaderLabel + ":</b> " + abilityDesc + "</p>",
+                faction: deck["faction"],
+                isPremadeDeck: true
             };
         });
         let index = container.cards.reduce((a, c, i) => c.faction === this.faction ? i : a, 0);
@@ -6448,23 +6560,34 @@ makePreview(index, num, container_elem, cards) {
         // Adding first the option to select a random deck
         container.cards = [{
             abilities: [],
-            name: "Random deck",
+            name: TRANSLATIONS[currentLang]?.ui?.random_deck_title || "Random deck",
             row: "faction",
             filename: "random",
-            desc_name: "Random deck",
-            desc: "A random deck from the pool that will change every game.",
+            desc_name: TRANSLATIONS[currentLang]?.ui?.random_deck_title || "Random deck",
+            desc: TRANSLATIONS[currentLang]?.ui?.random_deck_desc || "A random deck from the pool that will change every game.",
             faction: "faction"
         }];
+
         container.cards = container.cards.concat(Object.values(premade_deck).map(d => {
             let deck = d;
+            let leaderAbilityKey = card_dict[deck["leader"]]["ability"];
+            let abilityDesc = (typeof getAbilityText === "function")
+                ? getAbilityText(leaderAbilityKey, deck["faction"]).description
+                : ability_dict[leaderAbilityKey].description;
+            let leaderLabel = TRANSLATIONS[currentLang]?.ui?.leader_ability || "Leader ability";
+            let factionTitle = (typeof getFactionText === "function")
+                ? (getFactionText(deck["faction"]).name || deck["title"])
+                : deck["title"];
+
             return {
-                abilities: [deck["faction"]],
+                abilities: [leaderAbilityKey],
                 name: card_dict[deck["leader"]]["name"],
                 row: "leader",
                 filename: card_dict[deck["leader"]]["filename"],
-                desc_name: deck["title"],
-                desc: /* "<p><b>Faction ability:</b> " + factions[deck["faction"]]["description"] + */ "</p><p><b>Leader ability:</b> " + ability_dict[card_dict[deck["leader"]]["ability"]].description + "</p>", /* <p><b>Deck description:</b> " + deck["description"], */
-                faction: deck["faction"]
+                desc_name: factionTitle,
+                desc: "</p><p><b>" + leaderLabel + ":</b> " + abilityDesc + "</p>",
+                faction: deck["faction"],
+                isPremadeDeck: true
             };
         }));
         ui.queueCarousel(container, 1, (c, i) => {
@@ -6473,21 +6596,30 @@ makePreview(index, num, container_elem, cards) {
             this.op_deck_index = i;
             if (i === 0) {
                 game.randomOPDeck = true;
-                document.getElementById("op-deck-name").innerHTML = "Random deck";
+                const opNameEl = document.getElementById("op-deck-name");
+                opNameEl.setAttribute("data-i18n", "random_deck");
+                opNameEl.innerHTML = TRANSLATIONS[currentLang]?.ui?.random_deck || "Random deck";
             } else {
-                this.start_op_deck = JSON.parse(JSON.stringify(premade_deck[i - 1]));
-                this.start_op_deck.cards = this.start_op_deck.cards.map(c => ({
+                const opNameEl = document.getElementById("op-deck-name");
+                opNameEl.removeAttribute("data-i18n");
+                let chosen = JSON.parse(JSON.stringify(premade_deck[i - 1]));
+                let fId = chosen["faction"];
+                opNameEl.innerHTML = getFactionText(fId).name || chosen["title"];
+
+                chosen.cards = chosen.cards.map(c => ({
                     index: c[0],
                     count: c[1]
                 }));
-                this.start_op_deck.leader = {
-                    index: this.start_op_deck.leader,
-                    card: card_dict[this.start_op_deck.leader]
+                chosen.leader = {
+                    index: chosen.leader,
+                    card: card_dict[chosen.leader]
                 };
-                document.getElementById("op-deck-name").innerHTML = premade_deck[i - 1]["title"];
+
+                this.start_op_deck = chosen;
                 game.randomOPDeck = false;
             }
-        }, () => true, false, true, ""); // 🚀 Modificado el 7mo argumento para apagar el letrero nativo
+
+        }, () => true, false, true, "");
         Carousel.curr.index = this.op_deck_index;
         Carousel.curr.update();
     }
@@ -6526,7 +6658,7 @@ makePreview(index, num, container_elem, cards) {
                 alertaTablero.style.textAlign = "center";
                 alertaTablero.style.zIndex = "999999";
                 alertaTablero.style.boxShadow = "0 0 15px #000";
-                alertaTablero.innerHTML = "<b>Deck copied to clipboard!</b><br><br>Paste into any notepad app and save as a .json file.";
+                alertaTablero.innerHTML = "<b>" + getUIText("gw_deck_copied_title", "Deck copied to clipboard!") + "</b><br><br>" + getUIText("gw_deck_copied_desc", "Paste into any notepad app and save as a .json file.");
                 
                 document.body.appendChild(alertaTablero);
                 setTimeout(() => { alertaTablero.remove(); }, 3000);
@@ -6545,6 +6677,7 @@ makePreview(index, num, container_elem, cards) {
     }
 
 
+
     // Called by the client to upload a JSON file representing a new deck
     uploadDeck() {
         let files = document.getElementById("add-file").files;
@@ -6555,13 +6688,14 @@ makePreview(index, num, container_elem, cards) {
             try {
                 this.deckFromJSON(e.target.result, true);
             } catch (e) {
-                aviso("Uploaded deck is not formatted correctly!");
+                aviso(getUIText("gw_upload_format_err", "Uploaded deck is not formatted correctly!"));
             }
         }
         fr.readAsText(files.item(0));
         document.getElementById("add-file").value = "";
         openFullscreen();
     }
+
 
     // Creates a deck from a JSON file's contents and sets that as the current deck
     // Notifies client with warnings if the deck is invalid
@@ -6571,7 +6705,7 @@ makePreview(index, num, container_elem, cards) {
             try {
                 deck = JSON.parse(json);
             } catch (e) {
-                aviso("Uploaded deck is not parsable!");
+                aviso(getUIText("gw_upload_parse_err", "Uploaded deck is not parsable!"));
                 return;
             }
         } else {
@@ -6608,7 +6742,7 @@ makePreview(index, num, container_elem, cards) {
 
         if (warning) {
             tocar("warning", false);
-            if (!confirm(warning + "\n\n\Continue importing deck?")) {
+            if (!confirm(warning + "\n\n" + getUIText("gw_import_confirm", "Continue importing deck?"))) {
                 tocar("warning", false);
                 return;
             }
@@ -6625,13 +6759,14 @@ makePreview(index, num, container_elem, cards) {
 
 
 
+
 saveDeckInternal() {
     let warning = "";
     if (this.stats.units < 22) {
-        warning += "Your deck must have at least 22 unit cards.<br>";
+        warning += getUIText("gw_err_min_units", "Your deck must have at least 22 unit cards.") + "<br>";
     }
     if (this.stats.special > 10) {
-        warning += "Your deck must have no more than 10 special cards.<br>";
+        warning += getUIText("gw_err_max_specials", "Your deck must have no more than 10 special cards.") + "<br>";
     }
 
     if (warning !== "") {
@@ -6652,7 +6787,7 @@ saveDeckInternal() {
         alertBox.style.textAlign = "center";
         alertBox.style.zIndex = "999999";
         alertBox.style.boxShadow = "0 0 15px #000";
-        alertBox.innerHTML = "<h3 style='color:#ff4500; margin: 0 0 8px 0;'>Invalid Deck!</h3><p style='margin: 0; color:#fff; line-height: 1.5;'>" + warning + "</p>";
+        alertBox.innerHTML = "<h3 style='color:#ff4500; margin: 0 0 8px 0;'>" + getUIText("gw_invalid_deck_title", "Invalid Deck!") + "</h3><p style='margin: 0; color:#fff; line-height: 1.5;'>" + warning + "</p>";
         
         document.body.appendChild(alertBox);
         setTimeout(() => { alertBox.remove(); }, 2500); 
@@ -6701,14 +6836,14 @@ saveDeckInternal() {
         alertBox.style.textAlign = "center";
         alertBox.style.zIndex = "999999";
         alertBox.style.boxShadow = "0 0 15px #000";
-        alertBox.innerHTML = "<h3>Deck Saved!</h3><p style='margin: 5px 0 0 0; color:#fff;'>Saved as: <b>" + finalName + "</b></p>";
+        alertBox.innerHTML = "<h3>" + getUIText("gw_deck_saved_title", "Deck Saved!") + "</h3><p style='margin: 5px 0 0 0; color:#fff;'>" + getUIText("gw_deck_saved_as", "Saved as:") + " <b>" + finalName + "</b></p>";
         
         document.body.appendChild(alertBox);
         setTimeout(() => { alertBox.remove(); }, 1200);
     }
 
 
-      async loadDeckInternal() {
+    async loadDeckInternal() {
         let savedDecks = {};
         try {
             let raw = localStorage.getItem("gwent_internal_decks");
@@ -6735,7 +6870,7 @@ saveDeckInternal() {
             alertBox.style.textAlign = "center";
             alertBox.style.zIndex = "999999";
             alertBox.style.boxShadow = "0 0 15px #000";
-            alertBox.innerHTML = "<h3>No Decks Found</h3><p style='margin: 5px 0 0 0; color:#fff;'>You haven't saved any custom decks internally yet.</p>";
+            alertBox.innerHTML = "<h3>" + getUIText("gw_no_decks_title", "No Decks Found") + "</h3><p style='margin: 5px 0 0 0; color:#fff;'>" + getUIText("gw_no_decks_desc", "You haven't saved any custom decks internally yet.") + "</p>";
             
             document.body.appendChild(alertBox);
             setTimeout(() => { alertBox.remove(); }, 1200);
@@ -6750,7 +6885,7 @@ saveDeckInternal() {
         container.className = "gwent-popup-box";
 
         let header = document.createElement("h3");
-        header.innerText = "Load Saved Deck";
+        header.innerText = getUIText("gw_load_saved_deck", "Load Saved Deck");
         container.appendChild(header);
 
         let listWrapper = document.createElement("div");
@@ -6764,29 +6899,27 @@ saveDeckInternal() {
             label.className = "gwent-deck-label";
             label.innerText = name;
 
-  label.addEventListener("mouseover", () => {
+            label.addEventListener("mouseover", () => {
                 if (typeof tocar === "function") tocar("card", false);
             });
 
-
             label.addEventListener("click", () => {
-if (typeof tocar === "function") tocar("explaining", false);
+                if (typeof tocar === "function") tocar("explaining", false);
                 menuOverlay.remove();
                 this.deckFromJSON(savedDecks[name], false);
             });
 
             let deleteBtn = document.createElement("button");
             deleteBtn.className = "hover_un";
-            deleteBtn.innerText = "Delete";
+            deleteBtn.innerText = getUIText("gw_delete_btn", "Delete");
 
- deleteBtn.addEventListener("mouseover", () => {
+            deleteBtn.addEventListener("mouseover", () => {
                 if (typeof tocar === "function") tocar("card", false);
             });
 
             deleteBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
-                
- if (typeof tocar === "function") tocar("discard", false);
+                if (typeof tocar === "function") tocar("discard", false);
 
                 delete savedDecks[name];
                 localStorage.setItem("gwent_internal_decks", JSON.stringify(savedDecks));
@@ -6804,12 +6937,12 @@ if (typeof tocar === "function") tocar("explaining", false);
 
         let closeBtn = document.createElement("button");
         closeBtn.className = "hover_un";
-        closeBtn.innerText = "Close";
+        closeBtn.innerText = getUIText("gw_close_btn", "Close");
 
-closeBtn.addEventListener("mouseover", () => {
+        closeBtn.addEventListener("mouseover", () => {
             if (typeof tocar === "function") tocar("card", false);
         });
-closeBtn.addEventListener("click", () => {
+        closeBtn.addEventListener("click", () => {
             if (typeof tocar === "function") tocar("discard", false);
             menuOverlay.remove();
         });
@@ -6820,6 +6953,7 @@ closeBtn.addEventListener("click", () => {
         menuOverlay.appendChild(container);
         document.body.appendChild(menuOverlay);
     }
+
 async loadOPDeckInternal() {
     let savedDecks = {};
     try {
@@ -6847,7 +6981,7 @@ async loadOPDeckInternal() {
         alertBox.style.textAlign = "center";
         alertBox.style.zIndex = "999999";
         alertBox.style.boxShadow = "0 0 15px #000";
-        alertBox.innerHTML = "<h3>No Decks Found</h3><p style='margin: 5px 0 0 0; color:#fff;'>You haven't saved any custom decks internally yet.</p>";
+        alertBox.innerHTML = "<h3>" + getUIText("gw_no_decks_title", "No Decks Found") + "</h3><p style='margin: 5px 0 0 0; color:#fff;'>" + getUIText("gw_no_decks_desc", "You haven't saved any custom decks internally yet.") + "</p>";
         
         document.body.appendChild(alertBox);
         setTimeout(() => { alertBox.remove(); }, 1200);
@@ -6862,7 +6996,7 @@ async loadOPDeckInternal() {
     container.className = "gwent-popup-box";
 
     let header = document.createElement("h3");
-    header.innerText = "Select Enemy Deck"; 
+    header.innerText = getUIText("gw_select_enemy_deck", "Select Enemy Deck"); 
     container.appendChild(header);
 
     let listWrapper = document.createElement("div");
@@ -6911,7 +7045,7 @@ async loadOPDeckInternal() {
 
     let closeBtn = document.createElement("button");
     closeBtn.className = "hover_un";
-    closeBtn.innerText = "Close";
+    closeBtn.innerText = getUIText("gw_close_btn", "Close");
 
     closeBtn.addEventListener("mouseover", () => {
         if (typeof tocar === "function") tocar("card", false);
@@ -6925,8 +7059,6 @@ async loadOPDeckInternal() {
     menuOverlay.appendChild(container);
     document.body.appendChild(menuOverlay);
 }
-
-
 
 }
 
@@ -7035,7 +7167,7 @@ class DeckSorter {
         let submitBtn = document.createElement("button");
         submitBtn.setAttribute("id", "drop-submit");
         submitBtn.disabled = true;
-        submitBtn.innerText = "DONE";
+submitBtn.innerText = getUIText("gw_done_btn", "DONE").toUpperCase();
         submitBtn.addEventListener('click', submitDeckSorter);
         box.appendChild(submitBtn);
 
@@ -7444,17 +7576,21 @@ function getPreviewElem(elem, card, nb = 0) {
     elem.appendChild(cardbg);
 
 
+    let cardKey = card.key || Object.keys(card_dict).find(k => card_dict[k] === card || (card_dict[k].filename === card.filename && card_dict[k].name === card.name));
+    let translatedCard = (typeof getCardText === "function" && cardKey) ? getCardText(cardKey) : { name: card.name, quote: card.quote };
+
     let card_name = document.createElement("div");
     card_name.classList.add("card-large-name");
-    card_name.appendChild(document.createTextNode(card.name));
+    card_name.appendChild(document.createTextNode(translatedCard.name || card.name));
     elem.appendChild(card_name);
 
     if ("quote" in card) {
         let quote_elem = document.createElement("div");
         quote_elem.classList.add("card-large-quote");
-        quote_elem.appendChild(document.createTextNode(card.quote));
+        quote_elem.appendChild(document.createTextNode(translatedCard.quote || card.quote));
         elem.appendChild(quote_elem);
     }
+
 
     // Nothing else to display for leaders
     if (card.row === "leader") {

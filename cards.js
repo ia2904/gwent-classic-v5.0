@@ -192,6 +192,46 @@ var ext_nr_cards = {
         "count": "1",
         "quote": "Life without old mates and booze is like a woman without a rump."
     },
+      "nr_dethmold": {
+        "name": "Dethmold",
+        "deck": "realms",
+        "row": "ranged",
+        "strength": "6",
+        "ability": "",
+        "filename": "dethmold",
+        "count": "1",
+        "quote": "I once made a prisoner vomit his own entrails. Ah, good times..."
+    },
+      "nr_siegfried": {
+        "name": "Siegfried de Denesle",
+        "deck": "realms",
+        "row": "close",
+        "strength": "5",
+        "ability": "",
+        "filename": "siegfried",
+        "count": "1",
+        "quote": "We're on the same side, witcher. You'll realize this one day."
+    },
+      "nr_sabrina": {
+        "name": "Sabrina Glevissig",
+        "deck": "realms",
+        "row": "ranged",
+        "strength": "4",
+        "ability": "",
+        "filename": "sabrina",
+        "count": "1",
+        "quote": "The Daughter of the Kaedweni Wilderness."
+    },
+      "nr_yarpen": {
+        "name": "Yarpen Zigrin",
+        "deck": "realms",
+        "row": "close",
+        "strength": "4",
+        "ability": "",
+        "filename": "yarpen",
+        "count": "1",
+        "quote": "The world belongs to whoever's best at crackin' skulls and impregnatin' lasses."
+    },
     "nr_foltest_king": {
         "name": "Foltest King of Temeria",
         "deck": "realms",
@@ -641,6 +681,36 @@ var ext_ne_cards = {
         "count": "1",
         "quote": "Warfare is mere sound and fury - diplomacy is what truly shapes history."
     },
+    "ne_rotten": {
+        "name": "Rotten Mangonel",
+        "deck": "nilfgaard",
+        "row": "siege",
+        "strength": "3",
+        "ability": "",
+        "filename": "rotten",
+        "count": "1",
+        "quote": "The rotten smell brings back childhood memories."
+    },
+    "ne_siege_eng": {
+        "name": "Siege Engineer",
+        "deck": "nilfgaard",
+        "row": "siege",
+        "strength": "6",
+        "ability": "",
+        "filename": "siege_engineer",
+        "count": "1",
+        "quote": "Wielded correctly, a protractor can be a deadly weapon."
+    },
+    "ne_siege_tec": {
+        "name": "Siege Technician",
+        "deck": "nilfgaard",
+        "row": "siege",
+        "strength": "0",
+        "ability": "medic",
+        "filename": "siege_tec",
+        "count": "1",
+        "quote": "I never miss twice."
+    },
     "ne_renuald": {
         "name": "Renuald aep Matsen",
         "deck": "nilfgaard",
@@ -745,6 +815,36 @@ var ext_ne_cards = {
         "filename": "stefan",
         "count": "1",
         "quote": "My mark scards the face of our future empress. That is my proudest achievement."
+    },
+    "ne_vanhemar": {
+        "name": "Vanhemar",
+        "deck": "nilfgaard",
+        "row": "ranged",
+        "strength": "4",
+        "ability": "",
+        "filename": "vanhemar",
+        "count": "1",
+        "quote": "For a fire mage, he's not very… flamboyant."
+    },
+    "ne_zerri": {
+        "name": "Zerrikanian Fire Scorpion",
+        "deck": "nilfgaard",
+        "row": "siege",
+        "strength": "5",
+        "ability": "",
+        "filename": "zerri",
+        "count": "1",
+        "quote": "The Zerrikanian Desert used to be a lush garden. Then these came along."
+    },
+    "ne_heavy_zerri": {
+        "name": "Heavy Zerrikanian Fire Scorpion",
+        "deck": "nilfgaard",
+        "row": "siege",
+        "strength": "10",
+        "ability": "",
+        "filename": "heavy_zerri",
+        "count": "1",
+        "quote": "Not the best for taking cities, but great for razing them to the ground."
     },
     "ne_vreemde": {
         "name": "Vreemde",
@@ -864,7 +964,7 @@ var ext_ne_cards = {
         "deck": "nilfgaard",
         "row": "ranged",
         "strength": "3",
-        "ability": "medic",
+        "ability": "",
         "filename": "albrich",
         "count": "1",
         "quote": "A fireball? Of course. Whatever Your Imperial Majesty whishes."
@@ -900,6 +1000,26 @@ var ext_ne_cards = {
         "filename": "puttkammer",
         "count": "1",
         "quote": "Learned a lot at Braibant Military Academy. How to scrub potatoes, for instance."
+    },
+    "ne_rainfarn": {
+        "name": "Rainfarn",
+        "deck": "nilfgaard",
+        "row": "close",
+        "strength": "4",
+        "ability": "",
+        "filename": "rainfarn",
+        "count": "1",
+        "quote": "You'll die as painfully as that pathetic traitor Windhalm did."
+    },
+    "ne_sweers": {
+        "name": "Sweers",
+        "deck": "nilfgaard",
+        "row": "ranged",
+        "strength": "4",
+        "ability": "",
+        "filename": "sweers",
+        "count": "1",
+        "quote": "And hands off the girl! Whatever we may be, we're not savages."
     },
     "ne_archer_support": {
         "name": "Etolian Auxiliary Archers",
@@ -992,6 +1112,29 @@ var ext_mo_cards = {
         "ability": "necrophage",
         "filename": "ghoul",
         "count": "1",
+        "target": "mo_ghoul",
+        "quote": "If ghouls are part of the Circle of Life... then it's a damn vicious circle."
+    },
+    "mo_ghoul_1": {
+        "name": "Ghoul",
+        "deck": "monsters",
+        "row": "close",
+        "strength": "2",
+        "ability": "muster",
+        "filename": "ghoul_1",
+        "count": "1",
+        "target": "mo_ghoul",
+        "quote": "If ghouls are part of the Circle of Life... then it's a damn vicious circle."
+    },
+    "mo_ghoul_2": {
+        "name": "Ghoul",
+        "deck": "monsters",
+        "row": "close",
+        "strength": "2",
+        "ability": "muster",
+        "filename": "ghoul_2",
+        "count": "1",
+        "target": "mo_ghoul",
         "quote": "If ghouls are part of the Circle of Life... then it's a damn vicious circle."
     },
     "mo_cow": {
@@ -1036,7 +1179,7 @@ var ext_mo_cards = {
         "quote": "Wolves aren't as bad as they say. Werewolves, though - they're worse."
     },
     "mo_witch_velen": {
-        "name": "Crone - Brewess",
+        "name": "Crone: Brewess",
         "id": 1,
         "deck": "monsters",
         "row": "close",
@@ -1048,7 +1191,7 @@ var ext_mo_cards = {
         "quote": "We'll cut you up, boy. A fina broth you will make."
     },
     "mo_witch_velen_1": {
-        "name": "Crone - Weavess",
+        "name": "Crone: Weavess",
         "id": 2,
         "deck": "monsters",
         "row": "close",
@@ -1060,7 +1203,7 @@ var ext_mo_cards = {
         "quote": "I sense your pain. I see your fear..."
     },
     "mo_witch_velen_2": {
-        "name": "Crone - Whispess",
+        "name": "Crone: Whispess",
         "id": 3,
         "deck": "monsters",
         "row": "close",
@@ -1072,7 +1215,7 @@ var ext_mo_cards = {
         "quote": "I'l be your best - and last."
     },
     "mo_bruxa": {
-        "name": "Vampire - Bruxa",
+        "name": "Vampire: Bruxa",
         "id": 1,
         "deck": "monsters",
         "row": "close",
@@ -1084,7 +1227,7 @@ var ext_mo_cards = {
         "quote": "A vile, bloodthirsty, man-eating hag. Kind of like my mother-in-law."
     },
     "mo_ekkima": {
-        "name": "Vampire - Ekimmara",
+        "name": "Vampire: Ekimmara",
         "id": 2,
         "deck": "monsters",
         "row": "close",
@@ -1096,7 +1239,7 @@ var ext_mo_cards = {
         "quote": "Who would think overgrown bats would have a taste for gaudy jewelry?"
     },
     "mo_fleder": {
-        "name": "Vampire - Fleder",
+        "name": "Vampire: Fleder",
         "id": 3,
         "deck": "monsters",
         "row": "close",
@@ -1108,7 +1251,7 @@ var ext_mo_cards = {
         "quote": "Higher vampieres embrace their victims. Fleders rim them to shreds."
     },
     "mo_garkain": {
-        "name": "Vampire - Garkain",
+        "name": "Vampire: Garkain",
         "id": 4,
         "deck": "monsters",
         "row": "close",
@@ -1120,7 +1263,7 @@ var ext_mo_cards = {
         "quote": "Blood-drinkers and corpse-eaters so foul their very ugliness paralyses foes."
     },
     "mo_katakan": {
-        "name": "Vampire - Katakan",
+        "name": "Vampire: Katakan",
         "id": 5,
         "deck": "monsters",
         "row": "close",
@@ -1144,7 +1287,7 @@ var ext_mo_cards = {
     "mo_celaeno_harpy": {
         "name": "Celaeno Harpy",
         "deck": "monsters",
-        "row": "close",
+        "row": "agile_cr",
         "strength": "8",
         "ability": "hero spy",
         "filename": "celaeno_harpy",
@@ -1355,6 +1498,96 @@ var ext_mo_cards = {
         "count": "1",
         "quote": "Some men cannot admit defeat. Some keep fighting from beyond the grave."
     },
+    "mo_botchling": {
+        "name": "Botchling",
+        "deck": "monsters",
+        "row": "close",
+        "strength": "4",
+        "ability": "",
+        "filename": "botchling",
+        "count": "1",
+        "quote": "Admit your mistakes and bury them proper – else they'll come back to haunt you."
+    },
+    "mo_cockatrice": {
+        "name": "Cockatrice",
+        "deck": "monsters",
+        "row": "ranged",
+        "strength": "4",
+        "ability": "",
+        "filename": "cockatrice",
+        "count": "1",
+        "quote": "Born of an egg laid by a cockerel... if you believe such peasant drivel."
+    },
+    "mo_earth_elem": {
+        "name": "Earth Elemental",
+        "deck": "monsters",
+        "row": "siege",
+        "strength": "6",
+        "ability": "",
+        "filename": "earth_elemental",
+        "count": "1",
+        "quote": "How to fight an earth elemental? You don't. You run. Fast as you can."
+    },
+    "mo_endrega": {
+        "name": "Endrega",
+        "deck": "monsters",
+        "row": "ranged",
+        "strength": "4",
+        "ability": "",
+        "filename": "endrega",
+        "count": "1",
+        "quote": "The nest! Take out the nest, or the bastards'll just keep coming!"
+    },
+    "mo_fire_elemental": {
+        "name": "Fire Elemental",
+        "deck": "monsters",
+        "row": "siege",
+        "strength": "6",
+        "ability": "",
+        "filename": "fire_elemental",
+        "count": "1",
+        "quote": "Fire is so delightful."
+    },
+    "mo_frightener": {
+        "name": "Frightener",
+        "deck": "monsters",
+        "row": "close",
+        "strength": "5",
+        "ability": "",
+        "filename": "frightener",
+        "count": "1",
+        "quote": "What have I done? the mage cried out, frightened of his own creation."
+    },
+    "mo_gargoyle": {
+        "name": "Gargoyle",
+        "deck": "monsters",
+        "row": "ranged",
+        "strength": "5",
+        "ability": "",
+        "filename": "gargoyle",
+        "count": "1",
+        "quote": "Ancient sculptors' nightmarish fantasies, brought to life by bored mages."
+    },
+    "mo_harpy": {
+        "name": "Harpy",
+        "deck": "monsters",
+        "row": "agile_cr",
+        "strength": "3",
+        "ability": "",
+        "filename": "harpy",
+        "count": "1",
+        "quote": "There are many species of harpy, and all are kleptomaniacs."
+    },
+    "mo_ice_giant": {
+        "name": "Ice Giant",
+        "deck": "monsters",
+        "row": "siege",
+        "strength": "5",
+        "ability": "",
+        "filename": "ice_giant",
+        "count": "1",
+        "quote": "Fled one time in my life. From the Ice Giant. And I'm not a bit ashamed."
+    },
 };
 
 var ext_st_cards = {
@@ -1496,6 +1729,16 @@ var ext_st_cards = {
         "count": "1",
         "quote": "Our mead smells like piss, do it? Easy to fix - I'll break your fuckin' nose!"
     },
+    "sc_ciaran": {
+        "name": "Ciaran aep Easnillien",
+        "deck": "scoiatael",
+        "row": "agile_cr",
+        "strength": "3",
+        "ability": "",
+        "filename": "ciaran",
+        "count": "1",
+        "quote": "The path to freedom is paved in blood, not ink."
+    },
         "sc_isengrim": {
         "name": "Isengrim Faoiltiarna",
         "deck": "scoiatael",
@@ -1527,6 +1770,49 @@ var ext_st_cards = {
         "count": "1",
         "target": "sc_dol_infantry",
         "quote": "They track like hounds, run like deer and kill like cold-hearted bastards."
+    },
+    "sc_dwarven": {
+        "name": "Dwarven Skirmisher",
+        "deck": "scoiatael",
+        "row": "close",
+        "strength": "3",
+        "ability": "muster",
+        "filename": "dwarven",
+        "count": "1",
+        "target": "sc_dwarven",
+        "quote": "Worked a pickaxe all me life. Battleaxe won't be any trouble."
+    },
+    "sc_dwarven_1": {
+        "name": "Dwarven Skirmisher",
+        "deck": "scoiatael",
+        "row": "close",
+        "strength": "3",
+        "ability": "muster",
+        "filename": "dwarven1",
+        "count": "1",
+        "target": "sc_dwarven",
+        "quote": "Worked a pickaxe all me life. Battleaxe won't be any trouble."
+    },
+    "sc_dwarven_2": {
+        "name": "Dwarven Skirmisher",
+        "deck": "scoiatael",
+        "row": "close",
+        "strength": "3",
+        "ability": "muster",
+        "filename": "dwarven2",
+        "count": "1",
+        "target": "sc_dwarven",
+        "quote": "Worked a pickaxe all me life. Battleaxe won't be any trouble."
+    },
+    "sc_eithne": {
+        "name": "Eithné",
+        "deck": "scoiatael",
+        "row": "ranged",
+        "strength": "10",
+        "ability": "hero",
+        "filename": "eithne",
+        "count": "1",
+        "quote": "The dryad queen has eyes of molten silver, and a heart of cold-forged steel."
     },
     "sc_vrihedd_cadet": {
         "name": "Vrihedd Brigade Recruit",
@@ -1695,14 +1981,14 @@ var ext_st_cards = {
         "quote": "Though we are now few and scattered, our hearts burn brighter than ever."
     },
     "sc_temptress": {
-        "name": "Temptress",
+        "name": "Ida Emean aep Sivney",
         "deck": "scoiatael",
         "row": "agile_crs",
         "strength": "0",
         "ability": "hero ambush",
-        "filename": "temptress",
+        "filename": "ida",
         "count": "1",
-        "quote": "Hey! Would you like to have some fun?"
+        "quote": "I am a Sage. My power lies in possessing knowledge. Not sharing it."
     },
     "sc_schirru": {
         "name": "Schirru",
@@ -1758,7 +2044,7 @@ var ext_sk_cards = {
         "quote": "A king's gotta be wise. A king's gotta command respect. A king's gotta have stones."
     },
     "sk_king_bran": {
-        "name": "Bran an Tuirseach: Iron King",
+        "name": "Bran an Tuirseach",
         "deck": "skellige",
         "row": "leader",
         "strength": "",
@@ -1768,7 +2054,7 @@ var ext_sk_cards = {
         "quote": "No one can replace Bran. Though they're sure to try."
     },
     "sk_birna": {
-        "name": "Birna Bran: Conspirator",
+        "name": "Birna Bran",
         "deck": "skellige",
         "row": "leader",
         "strength": "",
@@ -1778,7 +2064,7 @@ var ext_sk_cards = {
         "quote": "Skellige must have a strong king. No matter what it takes."
     },
     "sk_madman_lugos": {
-        "name": "Lugos an Drummond: Madman",
+        "name": "Madman Lugos",
         "deck": "skellige",
         "row": "leader",
         "strength": "",
@@ -1788,7 +2074,7 @@ var ext_sk_cards = {
         "quote": "WAAAAAAAGH!!!!"
     },
     "sk_holger": {
-        "name": "Holger an Dimun: Blackhand",
+        "name": "Holger Blackhand",
         "deck": "skellige",
         "row": "leader",
         "strength": "",
@@ -1864,6 +2150,36 @@ var ext_sk_cards = {
         "count": "1",
         "quote": "Hear ye now the tale of the heroic deeds of Clan an Craite."
     },
+    "sk_olaf": {
+        "name": "Olaf",
+        "deck": "skellige",
+        "row": "agile_crs",
+        "strength": "12",
+        "ability": "morale",
+        "filename": "olaf",
+        "count": "1",
+        "quote": "Many've tried to defeat Olaf. But won't hear about it from them - they're dead."
+    },
+    "sk_svanrige": {
+        "name": "Svanrige",
+        "deck": "skellige",
+        "row": "close",
+        "strength": "4",
+        "ability": "",
+        "filename": "svanrige",
+        "count": "1",
+        "quote": "The emperor also thought him an accidental king. At first."
+    },
+    "sk_udalryk": {
+        "name": "Udalryk",
+        "deck": "skellige",
+        "row": "close",
+        "strength": "4",
+        "ability": "",
+        "filename": "udalryk",
+        "count": "1",
+        "quote": "Haaaargh! After me, if ye've the bollocks!"
+    },
     "sk_donar": {
         "name": "Donar an Hindar",
         "deck": "skellige",
@@ -1874,6 +2190,26 @@ var ext_sk_cards = {
         "count": "1",
         "quote": "I've gathered all the jarls together. Now make your case."
     },
+    "sk_heymaey": {
+        "name": "Clan Heymaey Skald",
+        "deck": "skellige",
+        "row": "close",
+        "strength": "4",
+        "ability": "",
+        "filename": "heymaey",
+        "count": "1",
+        "quote": "The deeds of Clan Heymaey will go down in history."
+    },
+    "sk_tordarroch": {
+        "name": "Clan Tordarroch Armorsmith",
+        "deck": "skellige",
+        "row": "close",
+        "strength": "4",
+        "ability": "",
+        "filename": "tordarroch",
+        "count": "1",
+        "quote": "Ye're in for a poundin'."
+    },
     "sk_craite_warrior_1": {
         "name": "Clan an Craite Warrior",
         "id": 1,
@@ -1882,7 +2218,7 @@ var ext_sk_cards = {
         "strength": "6",
         "ability": "bond",
         "filename": "craite_warrior_1",
-        "count": "1",
+        "count": "2",
         "target": "sk_craite_warrior",
         "quote": "I'll bring the an Craites such glory, bards'll go hoarse singin' me praises!"
     },
@@ -1897,6 +2233,16 @@ var ext_sk_cards = {
         "count": "1",
         "target": "sk_craite_warrior",
         "quote": "I'll bring the an Craites such glory, bards'll go hoarse singin' me praises!"
+    },
+    "sk_dimun": {
+        "name": "Clan Dimun Pirate",
+        "deck": "skellige",
+        "row": "ranged",
+        "strength": "6",
+        "ability": "scorch_r",
+        "filename": "dimun_pirate",
+        "count": "1",
+        "quote": "Can see the fear in their eyes. Fear o' me… fear o' Clan Dimun!"
     },
     "sk_cerys": {
         "name": "Cerys",
@@ -1917,7 +2263,7 @@ var ext_sk_cards = {
         "strength": "11",
         "ability": "hero",
         "filename": "hemdall",
-        "count": "1",
+        "count": "0",
         "quote": "When the time of the White Frost comes, Hemdall will sound the call for battle."
     },
     "sk_hjalmar": {
@@ -2047,7 +2393,7 @@ var ext_sk_cards = {
         "strength": "8",
         "ability": "",
         "filename": "brokva_archer",
-        "count": "1",
+        "count": "3",
         "quote": "So ye can hit a movin' target at two hundred paces. Me, too. In a storm."
     },
     "sk_ermion": {
@@ -2060,88 +2406,28 @@ var ext_sk_cards = {
         "count": "1",
         "quote": "Only the ignorant dismiss the importance of myths."
     },
-    "sk_longship_1": {
-        "name": "Longship: Black Helga",
-        "id": 1,
-        "deck": "skellige",
-        "row": "siege",
-        "strength": "6",
-        "ability": "bond",
-        "filename": "longship_1",
-        "count": "1",
-        "target": "sk_longship",
-        "quote": "You can't take it upriver, but you can certainly take it to the cahse of the imperial fleet."
-    },
-    "sk_longship_2": {
-        "name": "Longship: Ulfhedinn",
-        "id": 2,
-        "deck": "skellige",
-        "row": "siege",
-        "strength": "6",
-        "ability": "bond",
-        "filename": "longship_2",
-        "count": "1",
-        "target": "sk_longship",
-        "quote": "Ulfhedinn? Is it a fish? Oh, no, no... this is something far, far worse."
-    },
-    "sk_longship_3": {
-        "name": "Longship: Ragnarök",
-        "id": 3,
-        "deck": "skellige",
-        "row": "siege",
-        "strength": "6",
-        "ability": "bond",
-        "filename": "longship_3",
-        "count": "1",
-        "target": "sk_longship",
-        "quote": "The sea's ours, along with everythin' that floats, swims or sails in it!"
-    },
     "sk_war_longship": {
-        "name": "War Longship: Sea Terror",
+        "name": "War Longship",
         "deck": "skellige",
         "row": "siege",
-        "strength": "8",
-        "ability": "",
+        "strength": "4",
+        "ability": "bond",
         "filename": "war_longship",
-        "count": "1",
-        "quote": "Merely mention this name to a Nilfgaardian, and they'll feel a spreading warmth in their knickers."
+        "count": "3",
+        "target": "sk_war_longship",
+        "quote": "They say Hemdall's heart swells whenever the longships sail out on a raid."
     },
-    "sk_light_longship_1": {
-        "name": "Light Longship: Sail Hound",
-        "id": 1,
+    "sk_light_longship": {
+        "name": "Light Longship",
         "deck": "skellige",
-        "row": "siege",
+        "row": "ranged",
         "strength": "4",
         "ability": "muster",
-        "filename": "light_longship_1",
-        "count": "1",
-        "target": "sk_light_longship",
-        "quote": "They are light and fast, perfect for racing down slow merchant frigates."
-    },
-    "sk_light_longship_2": {
-        "name": "Light Longship: Sea Vulture",
-        "id": 2,
-        "deck": "skellige",
-        "row": "siege",
-        "strength": "4",
-        "ability": "muster",
-        "filename": "light_longship_2",
-        "count": "1",
+        "filename": "light_longship",
+        "count": "3",
         "target": "sk_light_longship",
         "quote": "Escape them? In the waters of Skellige? Good luck."
     },
-    "sk_light_longship_3": {
-        "name": "Light Longship: Wave Horse",
-        "id": 3,
-        "deck": "skellige",
-        "row": "siege",
-        "strength": "4",
-        "ability": "muster",
-        "filename": "light_longship_3",
-        "count": "1",
-        "target": "sk_light_longship",
-        "quote": "All it takes is a small hole for the largest ship to sink."
-    }
 };
 
 var ext_re_cards = {
@@ -7050,7 +7336,7 @@ var ext_ofir_cards = {
         "ability": "medic",
         "filename": "fathaa",
         "count": "1",
-        "quote": "..."
+        "quote": "Very dangerous and difficult is this ritual. Most skilled in illusions must the mage be to make a quareen take the form of the dead."
     },
 "ofir_djinn1": {
         "name": "Djinn",

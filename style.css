@@ -268,16 +268,18 @@ html {
 	position: absolute;
 	left: 100.5%;
 	top: 32.1%;
-	width: 205%;
+	width: 225%;
 	height: 47.25%;
 	color: goldenrod;
-	font-size: 1.6vw;
+	font-size: 1.5vw;
 	text-align: left;
 	font-weight: 700;
 	display: flex;
 	align-items: center;
-	white-space: pre;
+	white-space: normal;
+	line-height: 1.2;
 }
+
 
 #notif-nilfgaard-wins-draws {
 	background-image: url(img/icons/notif_nilfgaard.png);
@@ -522,6 +524,8 @@ html {
 .card-preview>.card-description {
 	top: 43.1vw;
 	left: 67.95vw;
+        height: auto;
+        min-height: 7vw;
 }
 
 .card-lg {
@@ -619,7 +623,7 @@ border-radius: 0.5vw;
 	height: 16%;
 	width: 70%;
 	margin-bottom: -2.1vw;
-	text-transform: capitalize;
+	text-transform: none;
 	font-size: 1vw;
 }
 
@@ -873,6 +877,18 @@ min-height: 7vw;
 
 .end-lose {
 	background-image: url(img/icons/end_lose.png);
+}
+
+body[data-lang="es"] .end-draw {
+	background-image: url(img/icons/end_draw_es.png);
+}
+
+body[data-lang="es"] .end-win {
+	background-image: url(img/icons/end_win_es.png);
+}
+
+body[data-lang="es"] .end-lose {
+	background-image: url(img/icons/end_lose_es.png);
 }
 
 #end-screen>table {
@@ -1288,15 +1304,19 @@ min-height: 7vw;
 }
 
 .passed {
-	height: 0%;
-	width: 0%;
-	left: 90%;
-	top: 87%;
-	color: tan;
-	font-size: 1.5vw;
-	font-weight: 700;
-	text-shadow: 1px 1px 2px #000;
+    height: 0%;
+    width: auto;
+    left: 100%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    text-align: center;
+    top: 87%;
+    color: tan;
+    font-size: 1.5vw;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px #000;
 }
+
 
 #passed-me {
 	top: -3%
@@ -3013,7 +3033,7 @@ color: #b48c44 !important;
 }
 
 .card-preview .card-description > h1 {
-margin-bottom: -2.1vw;
+margin-bottom: 0vw;
 }
 
 #carousel .card-description > h1 {

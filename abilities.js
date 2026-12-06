@@ -131,7 +131,12 @@ var ability_dict = {
         description: "Reduces to 1 the strength of all units either in Close/Ranged rows, or Siege/Ranged rows.",
         placed: async (card, row) => {
             if (!(card.holder.controller instanceof ControllerAI)) {
-                let c = await ui.popup("Close + Ranged [E]", (p) => p.choice = "frost", "Ranged + Siege [Q]", (p) => p.choice = "rain", "Which rows to target", "Skellige Storm can either target Close/Ranged rows or Ranged/Siege rows, which one to target?");
+                let c = await ui.popup(
+                    getUIText("ab_storm_close_ranged", "Close + Ranged [E]"), (p) => p.choice = "frost",
+                    getUIText("ab_storm_ranged_siege", "Ranged + Siege [Q]"), (p) => p.choice = "rain",
+                    getUIText("ab_storm_title", "Which rows to target"),
+                    getUIText("ab_storm_desc", "Skellige Storm can either target Close/Ranged rows or Ranged/Siege rows, which one to target?")
+                );
                 card.abilities = [c, "fog"];
             } else {
                 if (card.holder.controller.weightWeather({ key: "spe_storm", abilities: ["frost", "fog"] }) >= card.holder.controller.weightWeather({ key: "spe_storm", abilities: ["rain", "fog"] })) {
@@ -411,7 +416,7 @@ dragon_wrath: {
             }
         }
     },
-       spy: {
+    spy: {
         name: "Spy",
         description: "Place on your opponent's battlefield (counts towards your opponent's total) and draw 2 cards from your deck.",
         description_toussaint: "Place on your opponent's battlefield. Draw 3 cards from your deck. Keep one of them in your hand and shuffle the other two into the deck.",
@@ -427,7 +432,7 @@ dragon_wrath: {
                     targetCard = card.holder.controller.getHighestWeightCard(cards.cards);
                 } else {
                     try { Carousel.curr.cancel(); } catch (err) {}
-                    await ui.queueCarousel(cards, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Choose the card to draw and keep");
+                    await ui.queueCarousel(cards, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_spy_toussaint_choose", "Choose the card to draw and keep"));
                 }
                 cards.cards.forEach(c => {
                     if (c === targetCard) {
@@ -441,10 +446,15 @@ dragon_wrath: {
                 for (let i = 0; i < 2; i++) {
                     if (card.holder.deck && card.holder.deck.cards && card.holder.deck.cards.length > 0) {
                         if (card.holder.capabilities["drawOPdeck"] > 0 && !(card.holder.controller instanceof ControllerAI)) {
-                            let d = await ui.popup("Own deck [E]", (p) => p.choice = card.holder.deck, "Opponent's deck [Q]", (p) => {
-                                p.choice = card.holder.opponent().deck;
-                                card.holder.capabilities["drawOPdeck"] -= 1;
-                            }, "Choose deck to draw from", "From which deck to draw the next card, your own or the opponent's deck (" + card.holder.capabilities["drawOPdeck"] + " left in this battle)?");
+                            let d = await ui.popup(
+                                getUIText("ab_own_deck_btn", "Own deck [E]"), (p) => p.choice = card.holder.deck,
+                                getUIText("ab_op_deck_btn", "Opponent's deck [Q]"), (p) => {
+                                    p.choice = card.holder.opponent().deck;
+                                    card.holder.capabilities["drawOPdeck"] -= 1;
+                                },
+                                getUIText("ab_choose_deck_title", "Choose deck to draw from"),
+                                getUIText("ab_spy_draw_deck_desc", "From which deck to draw the next card, your own or the opponent's deck ({n} left in this battle)?", { n: card.holder.capabilities["drawOPdeck"] })
+                            );
                             await d.draw(card.holder.hand);
                         } else {
                             await card.holder.deck.draw(card.holder.hand);
@@ -631,7 +641,12 @@ dragon_wrath: {
             } else if (rain && fog) {
                 // If both weather cards are available, let the user choose
                 if (!(card.holder.controller instanceof ControllerAI)) {
-                    c = await ui.popup("Impenetrable Fog [E]", (p) => p.choice = fog, "Torrential Rain [Q]", (p) => p.choice = rain, "Choose a weather card to play", "Which weather card to play? Impenetrable Fog or Torrential Rain?");
+                    c = await ui.popup(
+                        getUIText("ab_foltest_fog_btn", "Impenetrable Fog [E]"), (p) => p.choice = fog,
+                        getUIText("ab_foltest_rain_btn", "Torrential Rain [Q]"), (p) => p.choice = rain,
+                        getUIText("ab_foltest_weather_title", "Choose a weather card to play"),
+                        getUIText("ab_foltest_weather_desc", "Which weather card to play? Impenetrable Fog or Torrential Rain?")
+                    );
                 } else {
                     if (card.holder.controller.weightWeatherFromDeck(card, "fog") >= card.holder.controller.weightWeatherFromDeck(card, "rain")) {
                         c = fog;
@@ -641,9 +656,9 @@ dragon_wrath: {
                 }
             }
             if (c) {
- tocar("leader", false);
+                tocar("leader", false);
                 await c.autoplay(card.holder.deck);
-}
+            }
         },
         weight: (card, ai) => Math.max(ai.weightWeatherFromDeck(card, "fog"), ai.weightWeatherFromDeck(card, "rain"))
     },
@@ -731,19 +746,19 @@ await ability_dict["scorch_r"].placed(card);
                     let drawCard = card.holder.controller.medic(card, card.holder.opponent().grave);
                     // Draw card from OP grave
                     drawCard.holder = card.holder;
-tocar("leader", false);
+                    tocar("leader", false);
                     await board.toHand(drawCard, card.holder.opponent().grave);
                     // Pick lowest card and put it back in the deck
                     targetCard = card.holder.controller.getLowestWeightCard(owncards.cards);
                     await board.toDeck(targetCard, card.holder.hand);
                 } else {
-                    await ui.queueCarousel(opcards, 1, (c, i) => drawCard = c.cards[i], c => c.isUnit(), true, false, "Which card to draw?");
+                    await ui.queueCarousel(opcards, 1, (c, i) => drawCard = c.cards[i], c => c.isUnit(), true, false, getUIText("ab_which_card_draw", "Which card to draw?"));
                     // Draw card from OP grave
                     drawCard.holder = card.holder;
-tocar("leader", false);
+                    tocar("leader", false);
                     await board.toHand(drawCard, card.holder.opponent().grave);
                     // Pick card to put back into deck
-                    await ui.queueCarousel(owncards, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Which card to put back into the deck?");
+                    await ui.queueCarousel(owncards, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_which_card_back_deck", "Which card to put back into the deck?"));
                     await board.toDeck(targetCard, card.holder.hand);
                 }
             } else {
@@ -752,7 +767,7 @@ tocar("leader", false);
         },
         weight: (card, ai) => {
             let data = ai.countCards(card.holder.opponent().grave);
-            let bestCard = card.holder.opponent().grave.cards.filter(c => c.isUnit()).sort((a, b) => b.power - a.power)[0];
+            let bestCard = card.holder.opponent().grave.cards.filter(c => c.isUnit()).sort((a, b) => b.power - a.power);
 
             return !bestCard ? 0 : (data.spy.length ? 50 : data.medic.length ? 15 : bestCard.power);
         }
@@ -770,11 +785,11 @@ tocar("leader", false);
             if (card.holder.controller instanceof ControllerAI) {
                 targetCard = card.holder.opponent().getAIController().getLowestWeightCard(container.cards);
             } else {
-                await ui.queueCarousel(container, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Which card should your opponent play on the next round?");
+                await ui.queueCarousel(container, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_emhyr_emperor_next_round", "Which card should your opponent play on the next round?"));
             }
             // Can't force an action if the opponent has already passed
             if (!card.holder.opponent().passed) {
- tocar("leader", false);
+                tocar("leader", false);
                 card.holder.opponent().forcedActions.push(targetCard);
             }
         },
@@ -814,12 +829,12 @@ tocar("leader", false);
                 try {
                     Carousel.curr.cancel();
                 } catch (err) { }
-                await ui.queueCarousel(owncards, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Which card to destroy?");
-                await ui.queueCarousel(spyCards, 1, (c, i) => drawCard = c.cards[i], c => true, true, false, "Which Spy/Emissary card to draw?");
+                await ui.queueCarousel(owncards, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_which_card_destroy", "Which card to destroy?"));
+                await ui.queueCarousel(spyCards, 1, (c, i) => drawCard = c.cards[i], c => true, true, false, getUIText("ab_which_spy_draw", "Which Spy/Emissary card to draw?"));
             }
 
             await board.toGrave(targetCard, board.getRow(targetCard, targetCard.row, targetCard.holder));
-tocar("leader", false);
+            tocar("leader", false);
             await board.toHand(drawCard, card.holder.deck);
         },
         weight: (card, ai, max, data) => {
@@ -850,7 +865,7 @@ tocar("leader", false);
                     let c = card.holder.opponent().getAIController().getLowestWeightCard(opcards.cards);
                     card.holder.opponent().grave.removeCard(c);
                     card.holder.opponent().grave.addCard(c);
- tocar("leader", false);
+                    tocar("leader", false);
                     await c.autoplay(card.holder.opponent().grave);
                     if (owncards.cards.length > 0) {
                         // Pick best card from own grave and play it
@@ -863,11 +878,11 @@ tocar("leader", false);
                     let op_card = null, own_card = null;
                     let backup_mode = game.mode;
                     game.mode = 3; // Briefly set as PvP to be able to intereact with the opponent's board
-                    await ui.queueCarousel(opcards, 1, (c, i) => op_card = c.cards[i], c => true, true, false, "Which opponent card to restore from the grave?");
+                    await ui.queueCarousel(opcards, 1, (c, i) => op_card = c.cards[i], c => true, true, false, getUIText("ab_which_op_grave_restore", "Which opponent card to restore from the grave?"));
                     // Move from grave to hand
                     card.holder.opponent().grave.removeCard(op_card);
                     card.holder.opponent().hand.addCard(op_card);
-tocar("leader", false);
+                    tocar("leader", false);
                     // Enable board interaction - Force to select a destination
                     ui.showPreviewVisuals(op_card);
                     document.getElementById("click-background").classList.add("noclick");
@@ -878,7 +893,7 @@ tocar("leader", false);
                     if (owncards.cards.length > 0) {
                         card.holder.opponent().endturn_action = async () => {
                             card.holder.opponent().endturn_action = null;
-                            await ui.queueCarousel(owncards, 1, (c, i) => own_card = c.cards[i], c => true, true, false, "Which card to restore from your grave?");
+                            await ui.queueCarousel(owncards, 1, (c, i) => own_card = c.cards[i], c => true, true, false, getUIText("ab_which_own_grave_restore", "Which card to restore from your grave?"));
                             // Move from grave to hand
                             card.holder.grave.removeCard(own_card);
                             card.holder.hand.addCard(own_card);
@@ -905,9 +920,9 @@ tocar("leader", false);
             if (opcards.cards.length == 0 || owncards.cards.length == 0)
                 return 0;
             return Math.max(0, card.holder.controller.getHighestWeightCard(owncards.cards).power - card.holder.opponent().getAIController().getLowestWeightCard(opcards.cards).power)
-
         }
     },
+
     eredin_bringer_of_death: {
         name: "Eredin : Bringer of Death",
         description: "Restore a unit card from your discard pile to your hand.",
@@ -1083,7 +1098,12 @@ francesca_hope: {
                     }
                 }
             } else {
-                let c = await ui.popup("Keep a card [E]", (p) => p.choice = true, "Shuffle them all [Q]", (p) => p.choice = false, "Keep one card in the grave?", "Would you like to select a card to keep in your graveyard?");
+                let c = await ui.popup(
+                    getUIText("ab_crach_keep_btn", "Keep a card [E]"), (p) => p.choice = true,
+                    getUIText("ab_crach_shuffle_btn", "Shuffle them all [Q]"), (p) => p.choice = false,
+                    getUIText("ab_crach_title", "Keep one card in the grave?"),
+                    getUIText("ab_crach_desc", "Would you like to select a card to keep in your graveyard?")
+                );
                 if (c) {
                     try {
                         Carousel.curr.cancel();
@@ -1091,7 +1111,7 @@ francesca_hope: {
                     await ui.queueCarousel(card.holder.grave, 1, (c, i) => targetCard = c.cards[i], c => true, true);
                 }
             }
- tocar("leader", false);
+            tocar("leader", false);
             Promise.all(card.holder.grave.cards.filter(c => c !== targetCard).map(c => board.toDeck(c, card.holder.grave)));
             await Promise.all(card.holder.opponent().grave.cards.map(c => board.toDeck(c, card.holder.opponent().grave)));
         },
@@ -1109,6 +1129,7 @@ francesca_hope: {
             return 15;
         }
     },
+
     king_bran: {
         description: "Once per game, at the start of any round: draw a Skellige Storm from your deck. This round, halve all weather effects on your cards.",
         placed: card => {
@@ -1121,10 +1142,15 @@ francesca_hope: {
                         activate = true;
                     }
                 } else {
-                    activate = await ui.popup("Bring the Storm [E]", (p) => p.choice = true, "Maybe later [Q]", (p) => p.choice = false, "Bring the Skellige Storm?", "Would you like to draw a Skellige Storm card from your deck and halve weather effects over your units?");
+                    activate = await ui.popup(
+                        getUIText("ab_bran_yes_btn", "Bring the Storm [E]"), (p) => p.choice = true,
+                        getUIText("ab_bran_no_btn", "Maybe later [Q]"), (p) => p.choice = false,
+                        getUIText("ab_bran_title", "Bring the Skellige Storm?"),
+                        getUIText("ab_bran_desc", "Would you like to draw a Skellige Storm card from your deck and halve weather effects over your units?")
+                    );
                 }
                 if (activate) {
- tocar("leader", false);
+                    tocar("leader", false);
                     // Set half weather effect
                     card.holder.getAllRows().forEach(r => r.halfWeather = true);
                     game.roundStart.push(async () => {
@@ -1142,6 +1168,7 @@ francesca_hope: {
             });
         }
     },
+
     birna: {
     description: "Draw from your deck any card with Mardroeme or Werewolf ability. Units are played immediately, specials are added to your hand.",
     activated: async card => {
@@ -1222,7 +1249,12 @@ francesca_hope: {
                         activate = true;
                     }
                 } else {
-                    activate = await ui.popup("Discard a card [E]", (p) => p.choice = true, "Maybe later [Q]", (p) => p.choice = false, "Discard a card from the hand of the opponent?", "Would you like to see 2 random cards from the hand of your opponent and discard one of them?");
+                    activate = await ui.popup(
+                        getUIText("ab_lugos_yes_btn", "Discard a card [E]"), (p) => p.choice = true,
+                        getUIText("ab_lugos_no_btn", "Maybe later [Q]"), (p) => p.choice = false,
+                        getUIText("ab_lugos_title", "Discard a card from the hand of the opponent?"),
+                        getUIText("ab_lugos_desc", "Would you like to see 2 random cards from the hand of your opponent and discard one of them?")
+                    );
                 }
                 if (activate) {
                     // Get 2 random cards
@@ -1233,10 +1265,10 @@ francesca_hope: {
                         if (candidates.cards.length > 0)
                             targetCard = candidates.cards[0];
                     } else {
-                        await ui.queueCarousel(candidates, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Which card to discard?");
+                        await ui.queueCarousel(candidates, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_which_card_discard", "Which card to discard?"));
                     }
                     if (targetCard) {
-tocar("leader", false);
+                        tocar("leader", false);
                         await board.toGrave(targetCard, card.holder.opponent().hand);
                     }
                     return true;
@@ -1250,7 +1282,8 @@ tocar("leader", false);
             return 12;
         }
     },
-   	holger_blakhand: {
+
+	holger_blakhand: {
 		description: "Set a card's strength up to 10. Resets after round. (2 uses/battle).",
 		placed: card => {
 			card.holder.disableLeader();
@@ -1291,7 +1324,7 @@ tocar("leader", false);
 					if (targetCard) {
 						if (!targetCard.originalBasePower)
 							targetCard.originalBasePower = targetCard.basePower;
-tocar("leader", false);
+						tocar("leader", false);
 						targetCard.basePower = targetValue;
 						targetCard.temporaryPower = true;
 						card.holder.capabilities["cardEdit"] -= 1;
@@ -1299,12 +1332,17 @@ tocar("leader", false);
 					if (card.holder.capabilities["cardEdit"] < 1)
 						return true;
 				} else {
-					activate = await ui.popup("Change a card's strength [E]", (p) => p.choice = true, "Maybe later [Q]", (p) => p.choice = false, "Change the strength of a card?", "Would you like to change the strength of a card? It will be reset at the end of the round before scoring. (Max 2 uses per battle. Max strength: 10).");
+					activate = await ui.popup(
+						getUIText("ab_holger_yes_btn", "Change a card's strength [E]"), (p) => p.choice = true,
+						getUIText("ab_holger_no_btn", "Maybe later [Q]"), (p) => p.choice = false,
+						getUIText("ab_holger_title", "Change the strength of a card?"),
+						getUIText("ab_holger_desc", "Would you like to change the strength of a card? It will be reset at the end of the round before scoring. (Max 2 uses per battle. Max strength: 10).")
+					);
 				}
 				
 				if (activate && !(card.holder.controller instanceof ControllerAI)) {
-	tocar("leader", false);				
-let inputPopupMovel = document.getElementById("number-popup-value");
+					tocar("leader", false);				
+					let inputPopupMovel = document.getElementById("number-popup-value");
 					if (inputPopupMovel) {
 						inputPopupMovel.setAttribute("max", "10");
 					}
@@ -1358,7 +1396,8 @@ let inputPopupMovel = document.getElementById("number-popup-value");
 		}
 	},
 
-          radovid_king_redania: {
+
+    radovid_king_redania: {
         description: "Draw three cards from your deck (excluding special cards, spies, and envoys). Play one of them immediately, shuffle the other two back into the deck.",
         activated: async (card) => {
             if (!card || !card.holder) return;
@@ -1400,13 +1439,13 @@ let inputPopupMovel = document.getElementById("number-popup-value");
                 try { Carousel.curr.cancel(); } catch (err) {}
                 await ui.queueCarousel(tempContainer, 1, async (container, index) => {
                     targetCard = container.cards[index];
-                }, c => true, false, true, "Choose a unit to play immediately");
+                }, c => true, false, true, getUIText("ab_radovid_play_unit", "Choose a unit to play immediately"));
             }
             
             if (targetCard) {
                 tempContainer.removeCard(targetCard);
                 targetCard.holder = player;
-tocar("leader", false);
+                tocar("leader", false);
                 
                 if (player.controller instanceof ControllerAI) {
                     
@@ -1483,11 +1522,11 @@ tocar("leader", false);
                     try {
                         Carousel.curr.cancel();
                     } catch (err) { }
-                    await ui.queueCarousel({ cards: maxCards }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Choose the card to destroy");
+                    await ui.queueCarousel({ cards: maxCards }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_radovid_destroy_card", "Choose the card to destroy"));
                 }
             }
             if (targetCard) {
-            tocar("leader", false);
+                tocar("leader", false);
                 await targetCard.animate("scorch", true, false);
                 await board.toGrave(targetCard, targetCard.currentLocation);
             }
@@ -1505,6 +1544,7 @@ tocar("leader", false);
             return 0;
         }
     },
+
     radovid_strategist: {
         description: "Choose one hero card on your battlefield. Take it back to your hand.",
         activated: async card => {
@@ -1518,10 +1558,10 @@ tocar("leader", false);
                 try {
                     Carousel.curr.cancel();
                 } catch (err) { }
-                await ui.queueCarousel(heros, 1, (c, i) => targetCard = c.cards[i], c => true, true,false, "Choose the hero to take back into your hand");
+                await ui.queueCarousel(heros, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_radovid_hero_hand", "Choose the hero to take back into your hand"));
             }
             if (targetCard) {
-tocar("leader", false);
+                tocar("leader", false);
                 board.toHand(targetCard, targetCard.currentLocation);
             }
             return true;
@@ -1533,7 +1573,8 @@ tocar("leader", false);
             return 5;
         }
     },
-    	anna_henrietta_duchess: {
+
+	anna_henrietta_duchess: {
 		description: "Pick one hero card from your grave and play it immediately.",
 		activated: async (card) => {
 			let heros = card.holder.grave.cards.filter(c => c.hero).sort((a, b) => b.power - a.power);
@@ -1549,13 +1590,13 @@ tocar("leader", false);
 			if (card.holder.controller instanceof ControllerAI) {
 				targetCard = heros[0];
 				if (targetCard && typeof targetCard.autoplay === "function") {
-	                tocar("leader", false);				
-targetCard.autoplay(card.holder.grave);
+					tocar("leader", false);				
+					targetCard.autoplay(card.holder.grave);
 				}
 			} else {
-				await ui.queueCarousel({ cards: heros }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Choose the hero to play");
+				await ui.queueCarousel({ cards: heros }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_anna_hero_play", "Choose the hero to play"));
 				if (targetCard) {
-                tocar("leader", false);
+					tocar("leader", false);
 					card.holder.selectCardDestination(targetCard, card.holder.grave);
 				}
 			}
@@ -1578,6 +1619,7 @@ targetCard.autoplay(card.holder.grave);
 		}
 	},
 
+
     anna_henrietta_ladyship: {
         description: "Choose a second-form Toussaint Monster on the battlefield to play its weaker form. You can transform it back later.",
         activated: async card => {
@@ -1588,13 +1630,13 @@ targetCard.autoplay(card.holder.grave);
             if (card.holder.controller instanceof ControllerAI) {
                 targetCard = l2monsters[0]; 
             } else {
-                await ui.queueCarousel({ cards: l2monsters }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Choose the monster to revert to its primal form.");
+                await ui.queueCarousel({ cards: l2monsters }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("ab_anna_revert_monster", "Choose the monster to revert to its primal form."));
             }
             if (targetCard) {
                 let newCard = new Card(targetCard.target, card_dict[targetCard.target], card.holder);
                 targetCard.currentLocation.removeCard(targetCard);
                 card.holder.deck.addCard(newCard);
-            tocar("leader", false);
+                tocar("leader", false);
                 if (card.holder.controller instanceof ControllerAI) {
                     newCard.autoplay(card.holder.deck);
                 } else {
@@ -1612,6 +1654,7 @@ targetCard.autoplay(card.holder.grave);
             return 10;
         }
     },
+
 anna_henrietta_little_weasel: {
     description: "Choose an enemy hero card and remove its Hero status.",
     activated: async card => {
@@ -1635,7 +1678,7 @@ anna_henrietta_little_weasel: {
                 c => true,
                 true,
                 false,
-                "Choose the enemy hero to demote."
+                getUIText("ab_anna_demote_hero", "Choose the enemy hero to demote.")
             );
         }
 
@@ -1656,7 +1699,8 @@ anna_henrietta_little_weasel: {
     }
 },
 
-lady_wood_whispess: {
+
+    lady_wood_whispess: {
         description: "Take from your discard pile in your hand 3 or less unit cards, that died in the current round.",
         activated: async card => {
             tocar("leader", false);
@@ -1668,7 +1712,15 @@ lady_wood_whispess: {
             if (card.holder.controller instanceof ControllerAI) {
                 targetCards = card.holder.controller.getWeights(units).sort((a, b) => (b.weight - a.weight)).slice(0, cardsCount).map(c => c.card);
             } else {
-                await ui.queueCarousel({ cards: units }, cardsCount, (c, i) => targetCards.push(c.cards[i]), c => true, true, true, "Choose up to " + String(cardsCount)+" to bring back to your hand.");
+                await ui.queueCarousel(
+                    { cards: units },
+                    cardsCount,
+                    (c, i) => targetCards.push(c.cards[i]),
+                    c => true,
+                    true,
+                    true,
+                    getUIText("ab_whispess_choose", "Choose up to {n} to bring back to your hand.", { n: cardsCount })
+                );
             }
             targetCards.forEach(async card => {
                 await board.toHand(card, card.holder.grave);
@@ -1710,7 +1762,7 @@ card.holder.selectCardDestination(targetCard, card.holder.deck);
             return 8;
         }
     },
-     ghost_tree: {
+    ghost_tree: {
         description: "Destroy the weakest unit card on the battlefield (any player). If there are several, choose one.",
         activated: async card => {
             let rows = board.row.filter(row => !row.isShielded());
@@ -1724,14 +1776,22 @@ card.holder.selectCardDestination(targetCard, card.holder.deck);
                     if (units.length == 1) {
                         targetCard = units[0];
                     } else {
-                        await ui.queueCarousel({ cards: units }, 1, (c, i) => targetCard = c.cards[i], () => true, true, false, "Choose which enemy card to destroy");
+                        await ui.queueCarousel(
+                            { cards: units },
+                            1,
+                            (c, i) => targetCard = c.cards[i],
+                            () => true,
+                            true,
+                            false,
+                            getUIText("ab_destroy_enemy_card", "Choose which enemy card to destroy")
+                        );
                     }
                 }
             } else {
                 return false;
             }
             if (targetCard) {
-            tocar("leader", false);
+                tocar("leader", false);
                 await targetCard.animate("scorch", true, false);
                 await board.toGrave(targetCard, targetCard.currentLocation);
             }
@@ -1744,7 +1804,6 @@ card.holder.selectCardDestination(targetCard, card.holder.deck);
             if (units.length == 0)
                 return 0;
             return 5 + units[0].power;
-            
         }
     },
 eredin_commander: {
@@ -1766,7 +1825,7 @@ eredin_commander: {
                 c => true,
                 true,
                 true,
-                "Choose up to " + String(cardsCount) + " cards to take back into your hand."
+                getUIText("ab_eredin_cmd_choose", "Choose up to {n} cards to take back into your hand.", { n: cardsCount })
             );
         }
 
@@ -1789,7 +1848,7 @@ eredin_commander: {
 
     auberon_king: {
         description: "Draw from your deck or graveyard any number of Navigator cards. Then choose in your hand the same number of cards and put them back in any place of the deck.",
-                activated: async card => {
+        activated: async card => {
             let navigators = card.holder.deck.cards.filter(c => c.abilities.includes("door_o"))
                 .concat(card.holder.grave.cards.filter(c => c.abilities.includes("door_o")))
                 .sort((a, b) => b.basePower - a.basePower);
@@ -1797,10 +1856,8 @@ eredin_commander: {
                 return false;
                 
             if (card.holder.controller instanceof ControllerAI) {
-                
                 let aiTarget = navigators[0];
                 if (aiTarget) {
-                    
                     if (card.holder.grave.cards.includes(aiTarget)) {
                         await board.toHand(aiTarget, card.holder.grave);
                     } else {
@@ -1810,15 +1867,14 @@ eredin_commander: {
                     let targetCard = card.holder.controller.getLowestWeightCard(card.holder.hand.cards);
                     if (targetCard)
                         await board.toDeck(targetCard, card.holder.hand);
-                tocar("leader", false);
+                    tocar("leader", false);
                 }
             } else {
                 let targetCards = [];
-                
                 let limiteManoMax = Math.min(card.holder.hand.cards.length, navigators.length);
 
                 if (limiteManoMax === 0) {
-                    await ui.notification("You have no cards in hand to exchange!", 2000);
+                    await ui.notification(getUIText("ab_auberon_no_hand", "You have no cards in hand to exchange!"), 2000);
                     return false;
                 }
 
@@ -1829,7 +1885,7 @@ eredin_commander: {
                     c => true, 
                     true, 
                     true, 
-                    "Choose up to " + String(limiteManoMax) + " cards to draw. You must put back an equal amount from your hand."
+                    getUIText("ab_auberon_draw", "Choose up to {n} cards to draw. You must put back an equal amount from your hand.", { n: limiteManoMax })
                 );
                 
                 if (targetCards.length === 0) return true;
@@ -1843,7 +1899,7 @@ eredin_commander: {
                     c => true, 
                     true, 
                     false, 
-                    "Choose " + String(targetCards.length) + " cards from your hand to put back into your deck."
+                    getUIText("ab_auberon_back", "Choose {n} cards from your hand to put back into your deck.", { n: targetCards.length })
                 );
 
                 for (let i = 0; i < cartasParaDevolver.length; i++) {
@@ -1883,7 +1939,7 @@ eredin_commander: {
             return 0;
         }
     },
-       winter_queen: {
+    winter_queen: {
         description: "Draw any special card from your deck and play it immediatly.",
         activated: async card => {
             let specials = card.holder.deck.cards.filter(c => !(c.hero || c.isUnit()));
@@ -1893,21 +1949,29 @@ eredin_commander: {
             if (card.holder.controller instanceof ControllerAI) {
                 let highestCardResult = card.holder.controller.getHighestWeightCard(specials);
                 if (highestCardResult) {
-                    targetCard = Array.isArray(highestCardResult) ? highestCardResult[0] : highestCardResult;
+                    targetCard = Array.isArray(highestCardResult) ? highestCardResult : highestCardResult;
                 }
                 if (!targetCard && specials.length > 0) {
                     targetCard = specials;
                 }
                 if (targetCard) {
-                tocar("leader", false);
+                    tocar("leader", false);
                     await targetCard.autoplay(card.holder.deck);
                     await sleep(400);
                     board.updateScores();
                 }
             } else {
-                await ui.queueCarousel({ cards: specials }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Choose a special card to play immediatly.");
+                await ui.queueCarousel(
+                    { cards: specials },
+                    1,
+                    (c, i) => targetCard = c.cards[i],
+                    c => true,
+                    true,
+                    false,
+                    getUIText("ab_winter_queen_play", "Choose a special card to play immediatly.")
+                );
                 if (targetCard) {
-                tocar("leader", false);
+                    tocar("leader", false);
                     let choiceDone = false;
                     card.holder.selectCardDestination(targetCard, card.holder.deck, async () => {
                         choiceDone = true;
@@ -1922,7 +1986,7 @@ eredin_commander: {
             if (specials.length < 1)
                 return 0;
             let sortedWeights = card.holder.controller.getWeights(specials).sort((a, b) => b.weight - a.weight);
-            return sortedWeights.length > 0 ? sortedWeights[0].weight : 0;
+            return sortedWeights.weight > 0 ? sortedWeights.weight : 0;
         }
     },
     caranthir_navigator: {
@@ -2455,12 +2519,20 @@ cyrus_hemmelfart1: {
                     try {
                         Carousel.curr.exit();
                     } catch (err) { }
-                    await ui.queueCarousel({ cards: units }, 1, (c, i) => targetCard = c.cards[i], () => true, true, false, "Choose which enemy card to destroy");
+                    await ui.queueCarousel(
+                        { cards: units },
+                        1,
+                        (c, i) => targetCard = c.cards[i],
+                        () => true,
+                        true,
+                        false,
+                        getUIText("ab_destroy_enemy_card", "Choose which enemy card to destroy")
+                    );
                 }
             }
             if (targetCard) {
                 await targetCard.animate("scorch", true, false);
-                await board.toGrave(targetCard, row)
+                await board.toGrave(targetCard, row);
             }
         }
     },
@@ -2552,9 +2624,10 @@ comrade: {
             target = units.sort((a, b) => Number(b.power) - Number(a.power))[0];
         } else {
             try { Carousel.curr.cancel(); } catch (err) {}
+            const chooseTitle = getUIText("comrade_choose", "Choose a card to protect with Comrade.");
             await ui.queueCarousel({ cards: units }, 1, (container, index) => {
                 target = container.cards[index];
-            }, c => true, true, false, "Choose a card to protect with Comrade.");
+            }, c => true, true, false, chooseTitle);
         }
 
         if (target) {
@@ -2562,11 +2635,14 @@ comrade: {
             target.protectedBy = card;   
             
             if (!(card.holder.controller instanceof ControllerAI)) {
+                const targetName = (typeof getCardText === "function" && target.key) ? (getCardText(target.key).name || target.name) : target.name;
+                const cardName = (typeof getCardText === "function" && card.key) ? (getCardText(card.key).name || card.name) : card.name;
+
                 let choice = await ui.popup(
-                    "Save it [E]", () => true,
-                    "Let it die [Q]", () => false,
-                    "Do you want to save Comrade too?",
-                    "You protected " + target.name + ". Do you also want to use the ability to save this Comrade card (" + card.name + ") from going to grave?"
+                    getUIText("comrade_save_btn", "Save it [E]"), () => true,
+                    getUIText("comrade_die_btn", "Let it die [Q]"), () => false,
+                    getUIText("comrade_popup_title", "Do you want to save Comrade too?"),
+                    getUIText("comrade_popup_desc", "You protected {target}. Do you also want to use the ability to save this Comrade card ({card}) from going to grave?", { target: targetName, card: cardName })
                 );
 
                 if (choice) {
@@ -2582,7 +2658,6 @@ comrade: {
         }
     }
 },
-
 
         invoke: {
         name: "Invoke",
@@ -2602,13 +2677,18 @@ comrade: {
     },
     emissary: {
         name: "Emissary",
-        description: "Place on your opponent's battlefield (counts towards your opponent's total), either draw one card or look first 4 and put them back in order of choice, Once per round, some of these can be placed at the bottom.",
+        description: "Play on your opponent's battlefield. Draw 1 card, or look at the top 4 cards of your deck to reorder or bottom them. Once per round.",
         placed: async card => {
             if (card.isLocked())
                 return;
             let c = 1; // AI choses 1
             if (!(card.holder.controller instanceof ControllerAI)) {
-                c = await ui.popup("Draw 1 card [E]", (p) => p.choice = 1, "Look first 4 cards [Q]", (p) => p.choice = 2, "Choose the effect of the emissary", "Either draw the first card of the deck or look the first 4 and order them back as you wish at the top or bottom of the deck.");
+                c = await ui.popup(
+                    getUIText("ab_emissary_draw_btn", "Draw 1 card [E]"), (p) => p.choice = 1,
+                    getUIText("ab_emissary_look_btn", "Look at Top 4 [Q]"), (p) => p.choice = 2,
+                    getUIText("ab_emissary_title", "Choose the effect of the emissary"),
+                    getUIText("ab_emissary_desc", "Draw the top card of your deck, or look at the top 4 and place them on the top or bottom in any order.")
+                );
             }
 
             await card.animate("emissary");
@@ -2617,10 +2697,15 @@ comrade: {
                 if (card.holder.deck.cards.length > 0) {
                     // If can draw from opponent's deck and not AI
                     if (card.holder.capabilities["drawOPdeck"] > 0 && !(card.holder.controller instanceof ControllerAI)) {
-                        let d = await ui.popup("Own deck [E]", (p) => p.choice = card.holder.deck, "Opponent's deck [Q]", (p) => {
-                            p.choice = card.holder.opponent().deck;
-                            card.holder.capabilities["drawOPdeck"] -= 1;
-                        }, "Choose deck to draw from", "From which deck to draw the next card, your own or the opponent's deck (" + card.holder.capabilities["drawOPdeck"] + " left in this battle)?");
+                        let d = await ui.popup(
+                            getUIText("ab_own_deck_btn", "Own deck [E]"), (p) => p.choice = card.holder.deck,
+                            getUIText("ab_op_deck_btn", "Opponent's deck [Q]"), (p) => {
+                                p.choice = card.holder.opponent().deck;
+                                card.holder.capabilities["drawOPdeck"] -= 1;
+                            },
+                            getUIText("ab_choose_deck_title", "Choose deck to draw from"),
+                            getUIText("ab_spy_draw_deck_desc", "From which deck to draw the next card, your own or the opponent's deck ({n} left in this battle)?", { n: card.holder.capabilities["drawOPdeck"] })
+                        );
                         await d.draw(card.holder.hand);
                     } else {
                         await card.holder.deck.draw(card.holder.hand);
@@ -2628,7 +2713,13 @@ comrade: {
                 }
             } else {
                 if (card.holder.deck.cards.length > 0) {
-                    await ui.startDeckSorter(card.holder.deck.cards.slice(0, Math.min(4, card.holder.deck.cards.length)), card.holder, null, "Re-order the cards back into the deck", true);
+                    await ui.startDeckSorter(
+                        card.holder.deck.cards.slice(0, Math.min(4, card.holder.deck.cards.length)),
+                        card.holder,
+                        null,
+                        getUIText("ab_reorder_deck", "Reorder cards to the top or bottom of your deck"),
+                        true
+                    );
                 }
             }
             card.holder = card.holder.opponent();
@@ -2664,10 +2755,23 @@ comrade: {
                 }
                 
             } else {
-                let c = await ui.popup("Yes [E]", (p) => p.choice = true, "No [Q]", (p) => p.choice = false, "Put unit cards from grave back to deck?", "Do you want to put up to 2 cards from your grave back to your deck?");
+                let c = await ui.popup(
+                    getUIText("ab_yes_btn", "Yes [E]"), (p) => p.choice = true,
+                    getUIText("ab_no_btn", "No [Q]"), (p) => p.choice = false,
+                    getUIText("ab_necrophage_title", "Put unit cards from grave back to deck?"),
+                    getUIText("ab_necrophage_desc", "Do you want to put up to 2 cards from your grave back to your deck?")
+                );
                 if (c) {
                     await card.animate("necrophage");
-                    await ui.queueCarousel(grave_units, 2, async (c, i) => await board.toDeck(c.cards[i], card.holder.grave), c => true, true, true, "Choose up to 2 cards to take from your grave back to your deck.");
+                    await ui.queueCarousel(
+                        grave_units,
+                        2,
+                        async (c, i) => await board.toDeck(c.cards[i], card.holder.grave),
+                        c => true,
+                        true,
+                        true,
+                        getUIText("ab_necrophage_choose", "Choose up to 2 cards to take from your grave back to your deck.")
+                    );
                 }
             }
         },
@@ -2694,10 +2798,25 @@ comrade: {
                     }
                     board.toDeck(targetCard, card.holder.hand);
                 } else {
-                    await ui.queueCarousel(card.holder.deck, 1, async (c, i) => await board.toHand(c.cards[i], card.holder.deck), () => true, true, false, "Choose a card to draw from your deck.");
-                    await ui.queueCarousel(card.holder.hand, 1, async (c, i) => await board.toDeck(c.cards[i], card.holder.hand), () => true, true, false, "Which card to put back into your deck?");
+                    await ui.queueCarousel(
+                        card.holder.deck,
+                        1,
+                        async (c, i) => await board.toHand(c.cards[i], card.holder.deck),
+                        () => true,
+                        true,
+                        false,
+                        getUIText("ab_goetia_draw", "Choose a card to draw from your deck.")
+                    );
+                    await ui.queueCarousel(
+                        card.holder.hand,
+                        1,
+                        async (c, i) => await board.toDeck(c.cards[i], card.holder.hand),
+                        () => true,
+                        true,
+                        false,
+                        getUIText("ab_goetia_back", "Which card to put back into your deck?")
+                    );
                 }
-                
             }
         },
         weight: (card) => {
@@ -2708,7 +2827,7 @@ comrade: {
     },
     ambush: {
         name: "Ambush",
-        description: "Place on any row. If the opponent plays a unit or hero on this row, draw 2 cards and send this card to the discard pile",
+        description: "Place on any row. If the opponent plays a unit or hero on this row, draw 2 cards and send this card to the discard pile.",
         placed: async card => {
             if (card.isLocked())
                 return;
@@ -2726,7 +2845,12 @@ comrade: {
         activated: async card => {
             let c = 0;
             if (!(card.holder.controller instanceof ControllerAI)) {
-                c = await ui.popup("Draw 1 now [E]", (p) => p.choice = 0, "Draw 2 later [Q]", (p) => p.choice = 1, "Draw now or more later?", "Either draw the first card of the deck now or first 2 at the end of the round.");
+                c = await ui.popup(
+                    getUIText("ab_skellige_now_btn", "Draw 1 now [E]"), (p) => p.choice = 0,
+                    getUIText("ab_skellige_later_btn", "Draw 2 later [Q]"), (p) => p.choice = 1,
+                    getUIText("ab_skellige_title", "Draw now or more later?"),
+                    getUIText("ab_skellige_desc", "Either draw the first card of the deck now or first 2 at the end of the round.")
+                );
             } else {
                 c = randomInt(1);
             }
@@ -2793,7 +2917,15 @@ summon_one_of: {
                         targetCard = chosen;
                     }
                 } else {
-                    await ui.queueCarousel({ cards: cards }, 1, async (c, i) => targetCard = c.cards[i], () => true, true, false, "Choose one card to play.");
+                    await ui.queueCarousel(
+                        { cards: cards },
+                        1,
+                        async (c, i) => targetCard = c.cards[i],
+                        () => true,
+                        true,
+                        false,
+                        getUIText("ab_choose_one_play", "Choose one card to play.")
+                    );
                 }
             } else {
                 targetCard = cards[0];
@@ -2864,7 +2996,15 @@ summon_one_of: {
                 if (maxCards.length == 1 || card.holder.controller instanceof ControllerAI) {
                     targetCard = maxCards[0];
                 } else {
-                    await ui.queueCarousel({ cards: maxCards }, 1, async (c, i) => targetCard = c.cards[i], () => true, true, false, "Choose which card to equip with Aerondight.");
+                    await ui.queueCarousel(
+                        { cards: maxCards },
+                        1,
+                        async (c, i) => targetCard = c.cards[i],
+                        () => true,
+                        true,
+                        false,
+                        getUIText("ab_aerondight_choose", "Choose which card to equip with Aerondight.")
+                    );
                 }
                 if (targetCard) {
                     let targetRow = board.getRow(card, "siege", card.holder);
@@ -2898,10 +3038,18 @@ summon_one_of: {
                     if (card.holder.controller instanceof ControllerAI) {
                         targetCard = card.holder.controller.getHighestWeightCard(cards);
                     } else {
-                        await ui.queueCarousel({ cards: cards }, 1, async (c, i) => targetCard = c.cards[i], () => true, true, false, "Choose one card to play.");
+                        await ui.queueCarousel(
+                            { cards: cards },
+                            1,
+                            async (c, i) => targetCard = c.cards[i],
+                            () => true,
+                            true,
+                            false,
+                            getUIText("ab_choose_one_play", "Choose one card to play.")
+                        );
                     }
                 } else {
-                    targetCard = cards[0];
+                    targetCard = cards;
                 }
                 if (targetCard) {
                     if (card.holder.controller instanceof ControllerAI) {
@@ -2931,7 +3079,7 @@ summon_one_of: {
     },
     door: {
         name: "Dimensional Door",
-        description: "While the door is active, at the end of each of your turns you should draw one card from your deck. If the row of the card matches the row of the door, play it immediatly, otherwise put it back into the deck. If it does not have a row, you can play it or put it back into the deck.",
+        description: "While active, draw 1 card from your deck at the end of each of your turns. If its row matches this door's row, play it immediately; otherwise, shuffle it back into your deck. If it has no row, you may play it or return it to your deck.",
         weight: (card) => 0
     },
     door_o: {
@@ -2968,11 +3116,17 @@ summon_one_of: {
             if (card.holder.controller instanceof ControllerAI)
                 return; // Meh, too tricky to implement for the AI, just skip
             if (card.holder.deck.cards.length > 0) {
-                await ui.startDeckSorter(card.holder.deck.cards.slice(0, Math.min(4, card.holder.deck.cards.length)), card.holder, null, "Re-order the cards back into the deck", true);
+                await ui.startDeckSorter(
+                    card.holder.deck.cards.slice(0, Math.min(4, card.holder.deck.cards.length)),
+                    card.holder,
+                    null,
+                    getUIText("ab_reorder_deck", "Re-order the cards back into the deck"),
+                    true
+                );
             }
         }
     },
-          zirael: {
+    zirael: {
         name: "Zirael",
         description: "Place on your battlefield. Reveal 5 cards from your deck and choose up to 2 to add to your hand. Shuffle the rest back into the deck.",
         weight: (card) => 20,
@@ -3021,7 +3175,7 @@ summon_one_of: {
                 
                 await ui.queueCarousel(cards, 2, (container, index) => {
                     targetCards.push(container.cards[index]);
-                }, c => true, true, false, "Choose up to 2 cards to draw and keep in your hand");
+                }, c => true, true, false, getUIText("ab_zirael_choose", "Choose up to 2 cards to draw and keep in your hand"));
 
                 for (let i = 0; i < cards.cards.length; i++) {
                     let c = cards.cards[i];
@@ -3057,7 +3211,7 @@ summon_one_of: {
             }
         }
     },
- naglfar: {
+    naglfar: {
         name: "Naglfar",
         description: "Place on your battlefield and draw 2 cards or less from your deck with the word 'Naglfar' in their name and play them immediatly.",
         weight: (card) => 20,
@@ -3100,7 +3254,15 @@ summon_one_of: {
                 board.updateScores();
                 if (typeof game.resize === "function") game.resize();
             } else {
-                await ui.queueCarousel({ cards: cards }, Math.min(2, card.holder.deck.cards.length), (c, i) => targetCards.push(c.cards[i]), c => true, true, true, "Choose up to 2 cards to play right away.");
+                await ui.queueCarousel(
+                    { cards: cards },
+                    Math.min(2, card.holder.deck.cards.length),
+                    (c, i) => targetCards.push(c.cards[i]),
+                    c => true,
+                    true,
+                    true,
+                    getUIText("ab_naglfar_choose", "Choose up to 2 cards to play right away.")
+                );
                 
                 for (var i = 0; i < targetCards.length; i++) {
                     let c = targetCards[i];
@@ -3141,7 +3303,7 @@ omen: {
 			return card.power + 8; // Moderate value for card advantage
 		}
 	},
-	      trade: {
+    trade: {
         name: "Trade",
         description: "Choose 1 card from the enemy's deck. Trade 1 of your runes from your deck to their hand.",
         placed: async (card) => {
@@ -3171,9 +3333,17 @@ omen: {
                 stolenCard = enemyCards.sort((a, b) => Number(b.basePower) - Number(a.basePower))[0];
             } else {
                 try { Carousel.curr.cancel(); } catch (err) {}
-                await ui.queueCarousel({ cards: enemyCards }, 1, (container, index) => {
-                    stolenCard = container.cards[index];
-                }, c => true, true, false, "Select a card from the opponent's deck to buy.");
+                await ui.queueCarousel(
+                    { cards: enemyCards },
+                    1,
+                    (container, index) => {
+                        stolenCard = container.cards[index];
+                    },
+                    c => true,
+                    true,
+                    false,
+                    getUIText("ab_trade_buy", "Select a card from the opponent's deck to buy.")
+                );
             }
             
             if (stolenCard) {
@@ -3253,13 +3423,13 @@ ofiri_envoy: {
             if (card.holder.deck && card.holder.deck.cards && card.holder.deck.cards.length > 0) {
                 if (!card._usedOpponentDraw && !(card.holder.controller instanceof ControllerAI)) {
                     let d = await ui.popup(
-                        "Own deck [E]", (p) => p.choice = card.holder.deck,
-                        "Opponent's deck [Q]", (p) => {
+                        getUIText("ab_own_deck_btn", "Own deck [E]"), (p) => p.choice = card.holder.deck,
+                        getUIText("ab_op_deck_btn", "Opponent's deck [Q]"), (p) => {
                             p.choice = card.holder.opponent().deck;
                             card._usedOpponentDraw = true; 
                         },
-                        "Choose deck to draw from",
-                        "From which deck to draw the next card? (Ofiri Envoy can draw from opponent's deck only once)"
+                        getUIText("ab_choose_deck_title", "Choose deck to draw from"),
+                        getUIText("ab_ofiri_envoy_desc", "From which deck to draw the next card? (Ofiri Envoy can draw from opponent's deck only once)")
                     );
                     await d.draw(card.holder.hand);
                 } else {
@@ -3339,7 +3509,7 @@ ofiri_envoy: {
             });
         }
     },
-            nibras: {
+    nibras: {
         description: "Draw 3 cards from your deck, except special cards, spies, or envoys. Play one and shuffle the other 2 back into your deck.",
         activated: async (card) => {
             if (!card || !card.holder) return;
@@ -3379,15 +3549,23 @@ ofiri_envoy: {
                 if (!targetCard) targetCard = tempContainer.cards[0]; 
             } else {
                 try { Carousel.curr.cancel(); } catch (err) {}
-                await ui.queueCarousel(tempContainer, 1, async (container, index) => {
-                    targetCard = container.cards[index];
-                }, c => true, false, true, "Choose a unit to play immediately");
+                await ui.queueCarousel(
+                    tempContainer,
+                    1,
+                    async (container, index) => {
+                        targetCard = container.cards[index];
+                    },
+                    c => true,
+                    false,
+                    true,
+                    getUIText("ab_radovid_play_unit", "Choose a unit to play immediately")
+                );
             }
             
             if (targetCard) {
                 tempContainer.removeCard(targetCard);
                 targetCard.holder = player;
-            tocar("leader", false);
+                tocar("leader", false);
                 
                 if (player.controller instanceof ControllerAI) {
                     let targetRowName = targetCard.row || "close";
@@ -3441,8 +3619,6 @@ ofiri_envoy: {
             return validUnits.length >= 3 ? 15 : 5;
         }
     },
-
-
 ofir_aamad_crown: {
     description: "Starts the game with Ofieri Prince on the board.",
     placed: card => {
@@ -3471,8 +3647,7 @@ ofir_aamad_crown: {
         return 0;
     }
 },
-
-	    	nibras_gale: {
+	nibras_gale: {
 		description: "Once per game, you may look at the top 3 cards of your opponent's deck. Add one to your hand and put the remaining cards into their discard pile.",
 		activated: async (card) => {
 			const player = card.holder;
@@ -3496,7 +3671,7 @@ ofir_aamad_crown: {
 				
 				drawnCards[0].holder = player;
 				player.hand.addCard(drawnCards[0]);
-            tocar("leader", false);
+				tocar("leader", false);
 				
 				const tempContainerAI = new CardContainer();
 				for (let i = 1; i < drawnCards.length; i++) {
@@ -3518,12 +3693,12 @@ ofir_aamad_crown: {
 					
 					selectedCard.holder = player;
 					player.hand.addCard(selectedCard);
-            tocar("leader", false);
+					tocar("leader", false);
 					for (let otherCard of otherCards) {
 						await board.toGrave(otherCard, container);
 					}
 					player.endTurnAfterAbilityUse = true;
-				}, () => true, false, true, "Choose a card to add to your hand (others will be discarded)");
+				}, () => true, false, true, getUIText("ab_nibras_gale_choose", "Choose a card to add to your hand (others will be discarded)"));
 			}
 		},
 		weight: (card, ai, max) => {
@@ -3531,8 +3706,7 @@ ofir_aamad_crown: {
 			return Math.min(opponent.deck.cards.length * 3, 30);
 		}
 	},
-
-   	chernobog: {
+	chernobog: {
 		name: "Chernobog",
 		description: "Double the strength of any unit card in your Close combat row. Discard after playing.",
 		activated: async function(card) {
@@ -3574,13 +3748,13 @@ ofir_aamad_crown: {
 								ui.queueCarousel({ cards: validUnits }, 1, (container, index) => {
 									targetCard = container.cards[index];
 									resolve();
-								}, c => true, true, false, "Choose which unit to double with Chernobog runestone");
+								}, c => true, true, false, getUIText("ab_chernobog_choose", "Choose which unit to double with Chernobog runestone"));
 							});
 						}
 						
 						if (targetCard) {
 							targetCard.multiplier = 2; 
-await targetCard.animate("chernobog", true, true);
+							await targetCard.animate("chernobog", true, true);
 						}
 					}
 				}
@@ -3603,7 +3777,6 @@ await targetCard.animate("chernobog", true, true);
 			return Number(strongest.power);
 		}
 	},
-
 	perun: {
 		name: "Perun",
 		description: "Add +5 strength to any unit card in your Ranged row. Discard after playing.",
@@ -3646,7 +3819,7 @@ await targetCard.animate("chernobog", true, true);
 								ui.queueCarousel({ cards: validUnits }, 1, (container, index) => {
 									targetCard = container.cards[index];
 									resolve();
-								}, c => true, true, false, "Choose which unit to grant +5 strength with Perun runestone");
+								}, c => true, true, false, getUIText("ab_perun_choose", "Choose which unit to grant +5 strength with Perun runestone"));
 							});
 						}
 						
@@ -3654,7 +3827,7 @@ await targetCard.animate("chernobog", true, true);
 							let poderBaseActual = Number(targetCard.basePower || targetCard.power || 1);
 							if (poderBaseActual > 0) {
 								targetCard.multiplier = (poderBaseActual + 5) / poderBaseActual;
-        await targetCard.animate("perun", true, true);
+								await targetCard.animate("perun", true, true);
 							}
 						}
 					}
@@ -3676,8 +3849,8 @@ await targetCard.animate("chernobog", true, true);
 			
 			return 5;
 		}
-	}, 
- 	triglav: {
+	},
+ triglav: {
     name: "Triglav's Weaken",
     description: "Choose an enemy hero card and weaken it by removing its Hero status. Discard after playing.",
     activated: async (card) => {
@@ -3690,44 +3863,49 @@ await targetCard.animate("chernobog", true, true);
             await board.toGrave(card, card.currentLocation || card.holder.hand);
         }
     },
-placed: async (card) => {
-    if (!card || !card.holder) return;
-    let heros = card.holder.opponent().getAllRowCards().filter(c => c && c.hero).sort((a, b) => Number(b.basePower) - Number(a.basePower));
-    if (heros.length === 0) return;    
-    let validTargets = heros.filter(c => {
-        let row = c.currentLocation;
-        if (!row) return false;
-        if (typeof row.isShielded === "function" && row.isShielded()) return false;
-        if (row.shielded) return false;
-        return true;
-    });    
-    if (validTargets.length === 0) return;    
-    let targetCard = null;
-    if (card.holder.controller instanceof ControllerAI) {
-        targetCard = validTargets[0];
-    } else {
-        try { Carousel.curr.cancel(); } catch (err) {}
-        await ui.queueCarousel({ cards: validTargets }, 1, (container, index) => {
-            targetCard = container.cards[index];
-        }, c => true, true, false, "Choose the enemy hero to weaken.");
-        
+    placed: async (card) => {
+        if (!card || !card.holder) return;
+        let heros = card.holder.opponent().getAllRowCards().filter(c => c && c.hero).sort((a, b) => Number(b.basePower) - Number(a.basePower));
+        if (heros.length === 0) return;    
+        let validTargets = heros.filter(c => {
+            let row = c.currentLocation;
+            if (!row) return false;
+            if (typeof row.isShielded === "function" && row.isShielded()) return false;
+            if (row.shielded) return false;
+            return true;
+        });    
+        if (validTargets.length === 0) return;    
+        let targetCard = null;
+        if (card.holder.controller instanceof ControllerAI) {
+            targetCard = validTargets[0];
+        } else {
+            try { Carousel.curr.cancel(); } catch (err) {}
+            await ui.queueCarousel(
+                { cards: validTargets },
+                1,
+                (container, index) => {
+                    targetCard = container.cards[index];
+                },
+                c => true,
+                true,
+                false,
+                getUIText("ab_triglav_choose", "Choose the enemy hero to weaken.")
+            );
+        }    
+        if (targetCard) {
+            tocar("triglav", false);
+            await targetCard.animate("triglav", true, true);
+            targetCard.hero = false;
 
-    }    
-    if (targetCard) {
-tocar("triglav", false);
-await targetCard.animate("triglav", true, true);
-        targetCard.hero = false;
-
-        
-        if (targetCard.elem && typeof targetCard.createCardElem === "function") {
-            let el = targetCard.createCardElem(targetCard);
-            targetCard.elem.replaceWith(el);
-            targetCard.elem = el;
-        }
-        
-        if (typeof board !== "undefined" && board.updateScore) {
-            board.updateScore();
-        }
+            if (targetCard.elem && typeof targetCard.createCardElem === "function") {
+                let el = targetCard.createCardElem(targetCard);
+                targetCard.elem.replaceWith(el);
+                targetCard.elem = el;
+            }
+            
+            if (typeof board !== "undefined" && board.updateScore) {
+                board.updateScore();
+            }
         }
     },
     weight: (card, ai) => {
@@ -3746,9 +3924,7 @@ await targetCard.animate("triglav", true, true);
         return Number(strongest.basePower);
     }
 },
-
-
-      veles: {
+veles: {
     name: "Veles",
     description: "Move your strongest unit card to the Siege row. While there, its strength is doubled. Discard after playing.",
     activated: async (card) => {
@@ -3772,16 +3948,24 @@ await targetCard.animate("triglav", true, true);
                 targetCard = maxCards[0];
             } else {
                 try { Carousel.curr.cancel(); } catch (err) {}
-                await ui.queueCarousel({ cards: maxCards }, 1, async (container, index) => {
-                    targetCard = container.cards[index];
-                }, () => true, true, false, "Choose which unit to channel the Veles magic onto.");
+                await ui.queueCarousel(
+                    { cards: maxCards },
+                    1,
+                    async (container, index) => {
+                        targetCard = container.cards[index];
+                    },
+                    () => true,
+                    true,
+                    false,
+                    getUIText("ab_veles_choose", "Choose which unit to channel the Veles magic onto.")
+                );
             }            
             if (targetCard) {
                 let targetRow = board.getRow(card, "siege", card.holder);
                 if (targetRow && targetCard.currentLocation !== targetRow) {
-               tocar("veles", false);
-               await targetCard.animate("veles", true, true);     
-await board.moveToNoEffects(targetCard, targetRow, targetCard.currentLocation);
+                    tocar("veles", false);
+                    await targetCard.animate("veles", true, true);     
+                    await board.moveToNoEffects(targetCard, targetRow, targetCard.currentLocation);
                 }                
                 targetCard.multiplier = 2;
                 if (targetRow && typeof targetRow.updateScore === "function") {
@@ -3799,9 +3983,7 @@ await board.moveToNoEffects(targetCard, targetRow, targetCard.currentLocation);
         return 2 * maxCards[0].basePower;
     }
 },
-
-
-        morana: {
+morana: {
     name: "Morana",
     description: "Choose an enemy unit in the Close row and reduce its strength to 1. Discard after playing.",
     activated: async function(card) {
@@ -3845,10 +4027,18 @@ await board.moveToNoEffects(targetCard, targetRow, targetCard.currentLocation);
                             try { Carousel.curr.cancel(); } catch (err) {}
                             
                             await new Promise((resolve) => {
-                                ui.queueCarousel({ cards: targets }, 1, (container, index) => {
-                                    targetCard = container.cards[index];
-                                    resolve();
-                                }, c => true, true, false, "Choose which enemy close unit to reduce to 1 with Morana.");
+                                ui.queueCarousel(
+                                    { cards: targets },
+                                    1,
+                                    (container, index) => {
+                                        targetCard = container.cards[index];
+                                        resolve();
+                                    },
+                                    c => true,
+                                    true,
+                                    false,
+                                    getUIText("ab_morana_choose", "Choose which enemy close unit to reduce to 1 with Morana.")
+                                );
                             });
                         }
                         
@@ -3856,7 +4046,7 @@ await board.moveToNoEffects(targetCard, targetRow, targetCard.currentLocation);
                             let poderBaseActual = Number(targetCard.basePower || targetCard.power || 1);
                             if (poderBaseActual > 0) {
                                 targetCard.multiplier = 1 / poderBaseActual; 
-await targetCard.animate("morana", true, true);
+                                await targetCard.animate("morana", true, true);
                             }
                         }
                     }
@@ -3881,10 +4071,7 @@ await targetCard.animate("morana", true, true);
         return Number(strongest.power);
     }
 },
-
-
- 
- svarog: {
+svarog: {
     name: "Svarog",
     description: "Choose an enemy unit in the Siege row and reduce its strength to 1. Discard after playing.",
     activated: async function(card) {
@@ -3899,7 +4086,6 @@ await targetCard.animate("morana", true, true);
     },
     placed: async function(card) {
         if (!card || !card.holder || card.isLocked()) return;
-        
         
         if (typeof board !== "undefined" && board.row) {
             let enemySiegeRow = board.row[0];
@@ -3927,10 +4113,18 @@ await targetCard.animate("morana", true, true);
                             try { Carousel.curr.cancel(); } catch (err) {}
                             
                             await new Promise((resolve) => {
-                                ui.queueCarousel({ cards: targets }, 1, (container, index) => {
-                                    targetCard = container.cards[index];
-                                    resolve();
-                                }, c => true, true, false, "Choose which enemy siege unit to reduce to 1 with Svarog.");
+                                ui.queueCarousel(
+                                    { cards: targets },
+                                    1,
+                                    (container, index) => {
+                                        targetCard = container.cards[index];
+                                        resolve();
+                                    },
+                                    c => true,
+                                    true,
+                                    false,
+                                    getUIText("ab_svarog_choose", "Choose which enemy siege unit to reduce to 1 with Svarog.")
+                                );
                             });
                         }
                         
@@ -3938,8 +4132,8 @@ await targetCard.animate("morana", true, true);
                             let poderBaseActual = Number(targetCard.basePower || targetCard.power || 1);
                             if (poderBaseActual > 0) {
                                 targetCard.multiplier = 1 / poderBaseActual;
-        tocar("cull", false); 
-        await targetCard.animate("svarog", true, true);
+                                tocar("cull", false); 
+                                await targetCard.animate("svarog", true, true);
                             }
                         }
                     }
@@ -3973,7 +4167,7 @@ await targetCard.animate("morana", true, true);
 
 
 devana: {
-    name: "Devana's Hunt",
+    name: "Devana",
     description: "Reduce the strength of all non-hero enemy units in the Ranged row to 2. Discard after playing.",
     activated: async function(card) {
         if (typeof abilities !== "undefined" && abilities["devana"] && typeof abilities["devana"].placed === "function") {
@@ -4040,7 +4234,7 @@ devana: {
     }
 },
     zoria: {
-    name: "Zoria's Frost",
+    name: "Zoria",
     description: "Freeze the opponent's Close combat row. Discard after playing.",
     activated: async function(card) {
         if (typeof abilities !== "undefined" && abilities["zoria"] && typeof abilities["zoria"].placed === "function") {
@@ -4215,8 +4409,7 @@ await c.animate("stribog", true, true);
                 let availableRunes = player.deck.cards.filter(c => c && c.key && runeKeys.includes(c.key));
                 if (availableRunes.length === 0) return;
 
-
-await card.animate("rune_call");
+                await card.animate("rune_call");
 
                 let maxToAI = Math.min(1, availableRunes.length);
                 let targetCards = availableRunes.slice(0, maxToAI);
@@ -4260,18 +4453,24 @@ await card.animate("rune_call");
                 let availableRunes = player.deck.cards.filter(c => c && c.key && runeKeys.includes(c.key));
                 if (availableRunes.length === 0) return;
 
-
-await card.animate("rune_call");
+                await card.animate("rune_call");
 
                 let cardsContainer = { cards: availableRunes };
                 let targetCards = [];
                 
                 try { Carousel.curr.cancel(); } catch (err) {}
                 
-            
-                await ui.queueCarousel(cardsContainer, 1, (container, index) => {
-                    targetCards.push(container.cards[index]);
-                }, c => true, true, false, "Choose 1 runestone from your deck to add to your hand.");
+                await ui.queueCarousel(
+                    cardsContainer,
+                    1,
+                    (container, index) => {
+                        targetCards.push(container.cards[index]);
+                    },
+                    c => true,
+                    true,
+                    false,
+                    getUIText("ab_rune_call_choose", "Choose 1 runestone from your deck to add to your hand.")
+                );
 
                 for (let i = 0; i < cardsContainer.cards.length; i++) {
                     let c = cardsContainer.cards[i];
@@ -4308,6 +4507,7 @@ await card.animate("rune_call");
         }
     },
 
+
 	clairvoyance: {
 		name: "Clairvoyance",
 		description: "Choose to either look at the top 3 cards of your deck OR look at 3 random cards in your opponent's hand.",
@@ -4322,10 +4522,10 @@ await card.animate("rune_call");
 			if (!(player.controller instanceof ControllerAI)) {
 				try { Carousel.curr.cancel(); } catch (err) {}
 				choice = await ui.popup(
-					"View Deck [E]", (p) => p.choice = 0, 
-					"Spy Enemy [Q]", (p) => p.choice = 1, 
-					"Clairvoyance Options", 
-					"Do you want to see the top 3 cards of your deck or 3 random cards in your opponent's hand?"
+					getUIText("ab_clairvoyance_deck_btn", "View Deck [E]"), (p) => p.choice = 0, 
+					getUIText("ab_clairvoyance_hand_btn", "Spy Enemy [Q]"), (p) => p.choice = 1, 
+					getUIText("ab_clairvoyance_title", "Clairvoyance Options"), 
+					getUIText("ab_clairvoyance_desc", "Do you want to see the top 3 cards of your deck or 3 random cards in your opponent's hand?")
 				);
 			} else {
 				choice = (player.opponent().hand.cards.length >= 3) ? 1 : 0;
@@ -4359,14 +4559,17 @@ await card.animate("rune_call");
 			}
 			
 			player.endTurnAfterAbilityUse = false;
-			let titleText = choice === 0 ? "Clairvoyance: Top 3 cards of your deck (click to close)" : "Clairvoyance: 3 random cards of enemy hand (click to close)";
+			let titleText = choice === 0
+				? getUIText("ab_clairvoyance_deck_title", "Clairvoyance: Top 3 cards of your deck (click to close)")
+				: getUIText("ab_clairvoyance_hand_title", "Clairvoyance: 3 random cards of enemy hand (click to close)");
 			
 			await ui.queueCarousel(tempContainer, 1, async (container, index) => {
 				player.endTurnAfterAbilityUse = true;
 			}, () => true, false, true, titleText);
 		}
 	},
-	wish1: {
+
+wish1: {
     name: "Malicious Wish 1",
     description: "Choose 1 of 3 random cards from the enemy hand. Cost: Destroy your strongest non-hero unit (Strength ≥ 6).",
     placed: async function(card) {
@@ -4394,10 +4597,18 @@ await card.animate("rune_call");
         } else {
             try { Carousel.curr.cancel(); } catch (err) {}
             await new Promise((resolve) => {
-                ui.queueCarousel(tempContainer, 1, (container, index) => {
-                    stolenCard = container.cards[index];
-                    resolve();
-                }, c => true, true, false, "The Djinn grants your wish: Choose 1 enemy card to steal.");
+                ui.queueCarousel(
+                    tempContainer,
+                    1,
+                    (container, index) => {
+                        stolenCard = container.cards[index];
+                        resolve();
+                    },
+                    c => true,
+                    true,
+                    false,
+                    getUIText("ab_wish1_choose", "The Djinn grants your wish: Choose 1 enemy card to steal.")
+                );
             });
         }
         
@@ -4444,7 +4655,8 @@ await card.animate("rune_call");
     }
 },
 
-	wish2: {
+
+wish2: {
     name: "Malicious Wish 2",
     description: "Choose 1 of the top 3 cards from your deck. Cost: Destroy your strongest non-hero unit (Strength ≥ 6). This card is immune.",
     placed: async function(card) {
@@ -4475,10 +4687,18 @@ await card.animate("rune_call");
         } else {
             try { Carousel.curr.cancel(); } catch (err) {}
             await new Promise((resolve) => {
-                ui.queueCarousel(tempContainer, 1, (container, index) => {
-                    chosenCard = container.cards[index];
-                    resolve();
-                }, c => true, true, false, "The Djinn grants your second wish: Choose 1 card from your deck to draw.");
+                ui.queueCarousel(
+                    tempContainer,
+                    1,
+                    (container, index) => {
+                        chosenCard = container.cards[index];
+                        resolve();
+                    },
+                    c => true,
+                    true,
+                    false,
+                    getUIText("ab_wish2_choose", "The Djinn grants your second wish: Choose 1 card from your deck to draw.")
+                );
             });
         }
         
@@ -4526,6 +4746,7 @@ await card.animate("rune_call");
     }
 },
 
+
 wish3: {
     name: "Malicious Wish 3",
     description: "Destroy 1 non-hero enemy unit. Cost: Destroy your strongest non-hero unit (Strength ≥ 7). This card is immune.",
@@ -4550,14 +4771,22 @@ wish3: {
         });
         
         if (player.controller instanceof ControllerAI) {
-            enemyTarget = enemyBoardCards.sort((a, b) => Number(b.power) - Number(a.power))[0];
+            enemyTarget = enemyBoardCards.sort((a, b) => Number(b.power) - Number(a.power));
         } else {
             try { Carousel.curr.cancel(); } catch (err) {}
             await new Promise((resolve) => {
-                ui.queueCarousel(tempContainer, 1, (container, index) => {
-                    enemyTarget = container.cards[index];
-                    resolve();
-                }, c => true, true, false, "The Djinn grants your third wish: Choose 1 enemy unit to destroy.");
+                ui.queueCarousel(
+                    tempContainer,
+                    1,
+                    (container, index) => {
+                        enemyTarget = container.cards[index];
+                        resolve();
+                    },
+                    c => true,
+                    true,
+                    false,
+                    getUIText("ab_wish3_choose", "The Djinn grants your third wish: Choose 1 enemy unit to destroy.")
+                );
             });
         }
         
@@ -4578,7 +4807,7 @@ wish3: {
         }
         
         let strongestCards = myBoardCards.sort((a, b) => Number(b.power) - Number(a.power));
-        let sacrificeCard = strongestCards[0];
+        let sacrificeCard = strongestCards;
         
         if (sacrificeCard) {
             if (typeof sacrificeCard.animate === "function") {
@@ -4606,8 +4835,8 @@ wish3: {
         let myBoardCards = ai.player.getAllRowCards().filter(c => c && c.isUnit() && !c.hero && c !== card && Number(c.power) >= 7);
         if (myBoardCards.length === 0) return 0;
         
-        let bestEnemy = enemyBoardCards.sort((a, b) => Number(b.power) - Number(a.power))[0];
-        let strongestOwn = myBoardCards.sort((a, b) => Number(b.power) - Number(a.power))[0];
+        let bestEnemy = enemyBoardCards.sort((a, b) => Number(b.power) - Number(a.power));
+        let strongestOwn = myBoardCards.sort((a, b) => Number(b.power) - Number(a.power));
         
         let enemyPower = Number(bestEnemy.power);
         let ownLoss = Number(strongestOwn.power);
@@ -4616,6 +4845,7 @@ wish3: {
         return Math.max(1, (enemyPower - ownLoss) * 2);
     }
 },
+
 
 doppler: {
     name: "Doppler",
@@ -4632,21 +4862,28 @@ doppler: {
         let targetCard = null;
 
         if (card.holder.controller instanceof ControllerAI) {
-            targetCard = units.sort((a, b) => b.basePower - a.basePower)[0];
+            targetCard = units.sort((a, b) => b.basePower - a.basePower);
         } else {
             try { Carousel.curr.cancel(); } catch (err) {}
             await new Promise(resolve => {
-                ui.queueCarousel({ cards: units }, 1, (container, index) => {
-                    targetCard = container.cards[index];
-                    resolve();
-                }, c => true, true, false, "Choose an enemy unit from the opposite row to transform Doppler into.");
+                ui.queueCarousel(
+                    { cards: units },
+                    1,
+                    (container, index) => {
+                        targetCard = container.cards[index];
+                        resolve();
+                    },
+                    c => true,
+                    true,
+                    false,
+                    getUIText("ab_doppler_choose", "Choose an enemy unit from the opposite row to transform Doppler into.")
+                );
             });
         }
 
         if (targetCard) {
             tocar("doppler", false);
             await card.animate("doppler");
-         
 
             row.removeCard(card);
 
@@ -4672,10 +4909,11 @@ doppler: {
         let validUnits = enemyRow.cards.filter(c => c && c.isUnit() && !c.hero && c.faction !== "special");
         if (validUnits.length === 0) return 0;
 
-        let strongest = validUnits.sort((a, b) => b.basePower - a.basePower)[0];
+        let strongest = validUnits.sort((a, b) => b.basePower - a.basePower);
         return strongest.basePower;
     }
 },
+
 
 
 decoration: {
@@ -4703,9 +4941,17 @@ decoration: {
             targetCard = units.sort((a, b) => Number(b.basePower) - Number(a.basePower))[0];
         } else {
             try { Carousel.curr.cancel(); } catch (err) {}
-            await ui.queueCarousel({ cards: units }, 1, (container, index) => {
-                targetCard = container.cards[index];
-            }, c => true, true, false, "Choose a unit to promote to Hero.");
+            await ui.queueCarousel(
+                { cards: units },
+                1,
+                (container, index) => {
+                    targetCard = container.cards[index];
+                },
+                c => true,
+                true,
+                false,
+                getUIText("ab_decoration_choose", "Choose a unit to promote to Hero.")
+            );
         }
 
         if (targetCard) {

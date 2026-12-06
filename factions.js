@@ -52,9 +52,22 @@ var factions = {
                     await board.toHand(retakeCard, ubicacionOrigen);
                     return true;
                 } else {
-                    let c = await ui.popup("Retake a card [E]", (p) => p.choice = true, "Not yet [Q]", (p) => p.choice = false, "Would you like to retake one of your cards?", "Once per battle, you may retake any of your cards from the board to your hand.");
+                    let c = await ui.popup(
+                        getUIText("fac_monsters_retake_btn", "Retake a card [E]"), (p) => p.choice = true,
+                        getUIText("fac_monsters_notyet_btn", "Not yet [Q]"), (p) => p.choice = false,
+                        getUIText("fac_monsters_title", "Would you like to retake one of your cards?"),
+                        getUIText("fac_monsters_desc", "Once per battle, you may retake any of your cards from the board to your hand.")
+                    );
                     if (c) {
-                        await ui.queueCarousel(cards, 1, (c, i) => retakeCard = c.cards[i], c => true, true, false, "Which card to retake?");
+                        await ui.queueCarousel(
+                            cards,
+                            1,
+                            (c, i) => retakeCard = c.cards[i],
+                            c => true,
+                            true,
+                            false,
+                            getUIText("fac_monsters_choose", "Which card to retake?")
+                        );
                         
                         if (!retakeCard || typeof retakeCard === "undefined") {
                             return false;
@@ -78,15 +91,25 @@ var factions = {
     },
 
 
-    scoiatael: {
+scoiatael: {
         name: "Scoia'tael",
         factionAbility: player => game.roundStart.push(async () => {
             let notif = "";
             if (!game.isPvP() && player === player_me && !(player.controller instanceof ControllerAI)) {
-                await ui.popup("Go First [E]", () => game.currPlayer = player, "Let Opponent Start [Q]", () => game.currPlayer = player.opponent(), "Would you like to go first?", "The Scoia'tael faction perk allows you to decide each round who will get to go first.");
+                await ui.popup(
+                    getUIText("fac_scoiatael_first_btn", "Go First [E]"), () => game.currPlayer = player,
+                    getUIText("fac_scoiatael_opp_btn", "Let Opponent Start [Q]"), () => game.currPlayer = player.opponent(),
+                    getUIText("fac_scoiatael_title", "Would you like to go first?"),
+                    getUIText("fac_scoiatael_desc", "The Scoia'tael faction perk allows you to decide each round who will get to go first.")
+                );
                 notif = game.currPlayer.tag + "-first";
             } else if (game.isPvP()) {
-                await ui.popup("Player 1 first [E]", () => game.currPlayer = player_me, "Player 2 first [Q]", () => game.currPlayer = player_op, "Who should go first?", "The Scoia'tael faction perk allows you to decide each round who will get to go first.");
+                await ui.popup(
+                    getUIText("fac_scoiatael_p1_btn", "Player 1 first [E]"), () => game.currPlayer = player_me,
+                    getUIText("fac_scoiatael_p2_btn", "Player 2 first [Q]"), () => game.currPlayer = player_op,
+                    getUIText("fac_scoiatael_pvp_title", "Who should go first?"),
+                    getUIText("fac_scoiatael_desc", "The Scoia'tael faction perk allows you to decide each round who will get to go first.")
+                );
                 notif = game.currPlayer.tag + "-first";
             } else if (player.controller instanceof ControllerAI) {
                 if (Math.random() < 0.5) {
@@ -154,7 +177,15 @@ var factions = {
                 if(best)
                     targetCard = monsters.filter(c => c.target === best.key)[0];
             } else {
-                await ui.queueCarousel({ cards: monsters }, 1, async (c, i) => targetCard = c.cards[i], () => true, true, false, "Choose which monster to transform.");
+                await ui.queueCarousel(
+                    { cards: monsters },
+                    1,
+                    async (c, i) => targetCard = c.cards[i],
+                    () => true,
+                    true,
+                    false,
+                    getUIText("fac_toussaint_transform", "Choose which monster to transform.")
+                );
             }
             if (targetCard) {
                 let newCard = new Card(targetCard.target, card_dict[targetCard.target], player);
@@ -406,12 +437,18 @@ tocar("game_buy", false);
                                 play = true;
                             } else {
                                 if (typeof ui.helper !== "undefined" && ui.helper.showMessage) {
-                                    ui.helper.showMessage("Card drawn cannot be played on a row with an opened door.", 2);
+ui.helper.showMessage(getUIText("fac_wh_door_cant_play", "Card drawn cannot be played on a row with an opened door."), 2);
+
                                 }
                             }
                         } else {
                             if (!(player.controller instanceof ControllerAI)) {
-                                play = await ui.popup("Play [E]", (p) => p.choice = true, "Discard [Q]", (p) => p.choice = false, "Play the card?", "Do you want to play this special card or put it back in the deck?");
+play = await ui.popup(
+    getUIText("fac_wh_play_btn", "Play [E]"), (p) => p.choice = true,
+    getUIText("fac_wh_discard_btn", "Discard [Q]"), (p) => p.choice = false,
+    getUIText("fac_wh_play_title", "Play the card?"),
+    getUIText("fac_wh_play_desc", "Do you want to play this special card or put it back in the deck?")
+);
                             } else {
                                 if (player.controller.getWeights && player.controller.getWeights([card]).weight > 0)
                                     play = true;
@@ -517,7 +554,7 @@ tocar("game_buy", false);
                         let rand = randomInt(availableLeaders.length);
                         targetCard = availableLeaders[rand];
                     } else {
-                        await ui.queueCarousel({ cards: availableLeaders }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, "Select the next leader to start the round with");
+await ui.queueCarousel({ cards: availableLeaders }, 1, (c, i) => targetCard = c.cards[i], c => true, true, false, getUIText("fac_wh_next_leader", "Select the next leader to start the round with"));
                     }
                     if (targetCard) {
                         player.playedLeaders.push(targetCard.key);
@@ -550,7 +587,7 @@ tocar("game_buy", false);
 		abilityUses: 0,
 		description: "After drawing your opening hand, you may redraw 1 extra card."
 	},
-    		ofir: {
+	ofir: {
 		name: "Ofir",
 		factionAbility: async player => {
 			// Search deck for weather cards
@@ -580,23 +617,26 @@ tocar("game_buy", false);
 			} else {
 				// Player: Let them choose from weather cards
 				player.endTurnAfterAbilityUse = false;
-				await ui.queueCarousel(player.deck, 1, async (container, index) => {
-					const selectedCard = container.cards[index];
-					if (selectedCard && selectedCard.faction === "weather") {
-					
-						player.endTurnAfterAbilityUse = true;
-						
-						
-						await selectedCard.autoplay(player.deck);
-						
-						
-						if (typeof board !== "undefined" && board.updateScore) {
-							board.updateScore();
+				await ui.queueCarousel(
+					player.deck,
+					1,
+					async (container, index) => {
+						const selectedCard = container.cards[index];
+						if (selectedCard && selectedCard.faction === "weather") {
+							player.endTurnAfterAbilityUse = true;
+							await selectedCard.autoplay(player.deck);
+							if (typeof board !== "undefined" && board.updateScore) {
+								board.updateScore();
+							}
+						} else {
+							player.endTurnAfterAbilityUse = true;
 						}
-					} else {
-						player.endTurnAfterAbilityUse = true;
-					}
-				}, c => c.faction === "weather", false, true, "Choose a weather card to play");
+					},
+					c => c.faction === "weather",
+					false,
+					true,
+					getUIText("fac_ofir_weather", "Choose a weather card to play")
+				);
 			}
 		},
 		activeAbility: true,
@@ -617,3 +657,4 @@ tocar("game_buy", false);
 		}, unavailableSpecials: ["spe_scorch", "spe_horn", "spe_frost", "spe_rain", "spe_fog"]
 	}
 }
+
