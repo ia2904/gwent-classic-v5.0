@@ -314,8 +314,8 @@ const TRANSLATIONS = {
       card_collection: "Colección de Cartas",
       cards_in_deck: "Cartas en el Mazo",
       leader: "Líder",
-      stat_total_cards: "Todas las cartas del mazo",
-      stat_unit_cards: "Número de cartas de unidad",
+      stat_total_cards: "Total de cartas en mazo",
+      stat_unit_cards: "Cartas de unidad",
       stat_special_cards: "Cartas especiales",
       stat_total_strength: "Fuerza total de unidades",
       stat_hero_cards: "Cartas de héroe",
@@ -1968,6 +1968,7 @@ function getUIText(key, fallback, vars = {}) {
 }
 
 function toggleLanguage() {
+  if (typeof tocar === "function") tocar("explaining", false);
   currentLang = (currentLang === 'en') ? 'es' : 'en';
   localStorage.setItem('gwent_lang', currentLang);
   applyTranslations();

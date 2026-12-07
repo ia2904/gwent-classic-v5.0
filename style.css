@@ -1806,7 +1806,7 @@ font-weight: bold;
 
 #site-links {
     right: 5%;
-    top: 5%;
+    top: 5.2%;
     position: absolute;
     font-size: 1vw;
     color: #ccc;
@@ -1823,9 +1823,9 @@ text-decoration: none;
 
 #update-link {
     left: 5%; 
-    top: 5%;
+    top: 5.2%;
     position: absolute;
-    font-size: 1vw;
+    font-size: 1.2vw;
     color: #ccc;
     z-index: 100;
 }
@@ -2436,7 +2436,7 @@ font-weight: bold;
 }
 
 #deck-stats>p:nth-child(odd) {
-	color: #8f7c63;
+	color: #B1A392;
 	font-size: 1.05vw;
 	text-align: center;
 	margin-bottom: -6.75%;
@@ -3056,7 +3056,7 @@ margin-bottom: 0vw;
 }
 
 #carousel.active-zoom-view .card-description {
-    top: 73.8% !important;
+    top: 73% !important;
     line-height: 1.1 !important;
     width: max-content !important;
     max-width: 42vw !important;
@@ -3072,11 +3072,11 @@ margin-bottom: 0vw;
 #carousel.active-zoom-view .card-description > h1 {
     top: 0vw !important;
     margin-bottom: -0.9vw !important;
-    font-size: 1.4vw !important;
+    font-size: 1.45vw !important;
 }
 
 #carousel.active-zoom-view .card-description > p {
-    font-size: 1.3vw !important;
+    font-size: 1.35vw !important;
 }
 
 #carousel.active-zoom-view #gwent-fixed-zoom-toggle {
