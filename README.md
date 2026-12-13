@@ -1,6 +1,6 @@
 # Gwent Classic v5.0
 
-A browser remake of the original Gwent minigame from The Witcher 3: Wild Hunt. <br/>Click [here](https://ia2904.github.io/Gwent-classic-v5.0/) to play.
+A browser remake of the original Gwent minigame from The Witcher 3: Wild Hunt. <br/>Click [here](https://ia2904.github.io/gwent-classic-v5.0/) to play.
 
 Some factions adapt [Novigrad Tavern's](https://www.ebay.com/usr/novigrad_tavern) card designs (with some differences) but with a much deeper balance redesign. Card abilities have been tweaked to offer more complexity, and two brand-new factions have been added: Ofir and Novigrad.
 
