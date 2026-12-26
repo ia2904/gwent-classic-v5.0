@@ -7,9 +7,11 @@ Some factions adapt [Novigrad Tavern's](https://www.ebay.com/usr/novigrad_tavern
 🌐 **Languages / Idiomas:** English | Español *(Switch languages anytime in-game using the **EN / ES** button)*
 
 ## Screenshots
-<img width="45%" alt="gameplay 1" src="https://github.com/user-attachments/assets/e5fa4ae3-f549-4eba-9549-e6803ac9e335" />
+<img width="45%" alt="gameplay 1" src="https://github.com/user-attachments/assets/21a7ea13-f0b8-48f9-a3a3-147887a8117d" />
 <img width="45%" alt="gameplay 2" src="https://github.com/user-attachments/assets/8c8da2e7-8349-4584-92ba-16f2f5771592" />
 
+<img width="45%" alt="gameplay 3" src="https://github.com/user-attachments/assets/d2584df8-ad21-4af6-80d7-9d881900d594" />
+<img width="45%" alt="gameplay 4" src="https://github.com/user-attachments/assets/1e1a84a1-784d-4b91-9543-9fe1e01d572d" />
 
 ## 🚀 Improvements
 
