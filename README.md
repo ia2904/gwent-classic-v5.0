@@ -8,7 +8,7 @@ Some factions adapt [Novigrad Tavern's](https://www.ebay.com/usr/novigrad_tavern
 
 ## Screenshots
 <img width="45%" alt="gameplay 1" src="https://github.com/user-attachments/assets/e5fa4ae3-f549-4eba-9549-e6803ac9e335" />
-<img width="45%" alt="gameplay 2" src="https://github.com/user-attachments/assets/b0e42615-f39a-4e0c-9722-347ff417fa07" />
+<img width="45%" alt="gameplay 2" src="https://github.com/user-attachments/assets/8c8da2e7-8349-4584-92ba-16f2f5771592" />
 
 
 ## 🚀 Improvements
