@@ -767,9 +767,12 @@ await ability_dict["scorch_r"].placed(card);
         },
         weight: (card, ai) => {
             let data = ai.countCards(card.holder.opponent().grave);
-            let bestCard = card.holder.opponent().grave.cards.filter(c => c.isUnit()).sort((a, b) => b.power - a.power);
+            let bestCard = card.holder.opponent().grave.cards
+                .filter(c => c.isUnit())
+                .sort((a, b) => b.power - a.power)[0];
 
-            return !bestCard ? 0 : (data.spy.length ? 50 : data.medic.length ? 15 : bestCard.power);
+            if (!bestCard) return 0;
+            return data.spy.length ? 50 : data.medic.length ? 15 : bestCard.power;
         }
     },
     emhyr_emperor: {

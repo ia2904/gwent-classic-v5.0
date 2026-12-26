@@ -1186,10 +1186,9 @@ class Player {
         this.name = name;
         document.getElementById("name-" + this.tag).innerHTML = name;
 
-        if (deck.title)
-            document.getElementById("deck-name-" + this.tag).innerHTML = deck.title;
-        else
-            document.getElementById("deck-name-" + this.tag).innerHTML = factions[deck.faction].name;
+const fName = (typeof getFactionText === "function" && getFactionText(deck.faction)?.name) || factions[deck.faction]?.name;
+document.getElementById("deck-name-" + this.tag).innerHTML = fName || deck.title;
+
         document.getElementById("stats-" + this.tag).getElementsByClassName("profile-img")[0].children[0].children[0];
         let x = document.querySelector("#stats-" + this.tag + " .profile-img > div > div");
         x.style.backgroundImage = iconURL("deck_shield_" + deck.faction);
@@ -3793,7 +3792,7 @@ function passBreak() {
     clearInterval(timer2);
     load_pass = load_passT;
     may_pass2 = "";
-    document.getElementById("pass-button").innerHTML = original;
+    document.getElementById("pass-button").textContent = getUIText("pass_btn", "Pass");
 }
 
 function passStart(input) {
@@ -3806,7 +3805,7 @@ function passStart(input) {
     }
 }
 
-var original = "Pass";
+
 var fileira_clicavel = null;
 const load_passT = 3;
 var cache_notif = ["op-leader"];
@@ -4067,12 +4066,11 @@ if (typeof player_op !== "undefined") {
 
         this.helper = new HelperBox();
 if (isMobile && typeof isMobile === "function" && isMobile()) {
-
+			document.documentElement.classList.add("is-mobile-layout");
 
 			let deckCustomElement = document.getElementById("deck-customization");
 			if (deckCustomElement && deckCustomElement.style) {
-				deckCustomElement.style.transform = "translateY(-2.4vw)"; 
-
+				deckCustomElement.style.transform = "translateY(-2.4vw)";
 
 let cardArrays = document.querySelectorAll(".card-array");
 				cardArrays.forEach(arrayBox => {
@@ -4114,25 +4112,25 @@ let startPvPGameBtn = document.getElementById("start-pvp-game");
 			
 			let leaderMe = document.getElementById("leader-me");
 			if (leaderMe) {
-				leaderMe.style.transform = "translateY(-4.5vw)"; 
+				leaderMe.style.transform = "translateY(-4.5vw)";
 				leaderMe.style.transformOrigin = "bottom center";
 			}
 			
 			let statsMe = document.getElementById("stats-me");
 			if (statsMe) {
-				statsMe.style.transform = "translateY(-3.5vw)"; 
+				statsMe.style.transform = "translateY(-3.5vw)";
 			}
 			
 			
 			
 			let passBtn = document.getElementById("pass-button");
 			if (passBtn) {
-				passBtn.style.transform = "translateY(-5.0vw)"; 
+				passBtn.style.transform = "none";
 			}
 			
 			let giveupBtn = document.getElementById("giveup-button");
 			if (giveupBtn) {
-				giveupBtn.style.transform = "translateY(-5.5vw)"; 
+				giveupBtn.style.transform = "none";
 			}
 
 			let weatherContainer = document.getElementById("weather");
@@ -4142,24 +4140,24 @@ let startPvPGameBtn = document.getElementById("start-pvp-game");
 
 			let fieldHand = document.getElementById("field-hand");
 			if (fieldHand) {
-				fieldHand.style.transform = "translateY(-2.7vw)"; 
-				fieldHand.style.zIndex = "80"; 
+				fieldHand.style.transform = "translateY(-2.7vw)";
+				fieldHand.style.zIndex = "80";
 			}
 			
 			let handRow = document.getElementById("hand-row");
 			if (handRow) {
-				handRow.style.transform = "scale(0.92) translateY(-1.5vw)";
+				handRow.style.transform = "translateY(-1.5vw)";
 				handRow.style.transformOrigin = "bottom center";
 			}
 
 			let deckMe = document.getElementById("deck-me");
 			if (deckMe) {
-				deckMe.style.transform = "translateY(-4.2vw)"; 
+				deckMe.style.transform = "translateY(-4.2vw)";
 			}
 			
 			let graveMe = document.getElementById("grave-me");
 			if (graveMe) {
-				graveMe.style.transform = "translateY(-4.2vw)"; 
+				graveMe.style.transform = "translateY(-4.2vw)";
 			}
 
 			let boardElement = document.getElementById("board");
@@ -4171,10 +4169,11 @@ let startPvPGameBtn = document.getElementById("start-pvp-game");
 			}
 			
 			if (boardElement) {
-				 
 				boardElement.style.backgroundImage = "url('img/board-mobile.jpg')";
 				boardElement.style.backgroundSize = "100% 100%";
 				boardElement.style.backgroundRepeat = "no-repeat";
+			}
+			if (document.body) {
 			}
 
 
@@ -4189,15 +4188,6 @@ let startPvPGameBtn = document.getElementById("start-pvp-game");
 					width: 180% !important;
 					left: -40% !important;
 				}
-				/* .card-array .card-large-name {
-					top: 73.9% !important;
-					font-size: 13px !important;
-					line-height: 0.9 !important;
-					transform: scale(0.50) !important;
-					transform-origin: top center !important;
-					width: 180% !important;
-					left: -40% !important;
-				} */
 
 				.card-array .card-lg .card-large-name {
 					top: 77% !important;
@@ -4284,12 +4274,6 @@ top: 79% !important;
 
 
 .card-preview .card-lg .card-large-name {
-             /* font-size: 15px !important;
-             top: 75% !important;
-             transform: scale(0.7) !important;
-             transform-origin: top center !important;
-             width: 127% !important;
-             left: -14% !important; */
              line-height: 0.9 !important;
 }
 
@@ -4343,7 +4327,6 @@ top: 11%;
 
 .card-description-faction {
     top: 1.2% !important;
-/* padding: 0.82vw 0 !important; */
 }
 
 #notification-bar {
@@ -4521,7 +4504,148 @@ top: 85.8%;
 			
 
 `;
-			document.head.appendChild(estiloQuotesMovel);
+			// Reglas móviles guardadas para comparar; reactivar esta línea para aplicarlas.
+			// document.head.appendChild(estiloQuotesMovel);
+
+			// Reactiva solo tipografía y descripciones de cartas para móvil.
+			let estiloTextosCartasMovel = document.createElement("style");
+			estiloTextosCartasMovel.textContent = `
+				.is-mobile-layout .card-array .card-large-quote {
+					top: 82% !important;
+					font-size: 11px !important;
+					line-height: 0.85 !important;
+					transform: scale(0.47) !important;
+					transform-origin: top center !important;
+					width: 180% !important;
+					left: -40% !important;
+				}
+				.is-mobile-layout .card-array .card-lg .card-large-name {
+					top: 77% !important;
+					font-size: 13px !important;
+					line-height: 1.2 !important;
+					transform: scale(0.65) !important;
+					transform-origin: top center !important;
+					left: -27% !important;
+					width: 156% !important;
+				}
+				.is-mobile-layout #card-leader .card-large-name {
+					top: 74.2% !important;
+					font-size: 13px !important;
+					line-height: 1 !important;
+					transform: scale(0.5) !important;
+					transform-origin: top center !important;
+					width: 170% !important;
+					left: -35% !important;
+				}
+				.is-mobile-layout #carousel .card-lg .card-large-name {
+					top: 74.6% !important;
+					font-size: 16.6px !important;
+					line-height: 0.9 !important;
+					transform: scale(0.53) !important;
+					transform-origin: top center !important;
+					width: 190% !important;
+					left: -45% !important;
+				}
+				.is-mobile-layout #carousel > :nth-child(1) > :nth-child(2n) .card-large-name {
+					font-size: 15px !important;
+					transform: scale(0.48) !important;
+					width: 201% !important;
+					left: -50% !important;
+					line-height: 0.9 !important;
+				}
+				.is-mobile-layout #carousel > :nth-child(1) > :nth-child(2n) .card-large-quote {
+					font-size: 15px !important;
+					transform: scale(0.45) !important;
+					width: 201% !important;
+					left: -50% !important;
+					height: auto;
+				}
+				.is-mobile-layout #carousel > :nth-child(1) > :nth-child(4n - 3) .card-large-name {
+					font-size: 15px !important;
+					transform: scale(0.39) !important;
+					width: 265% !important;
+					left: -82% !important;
+				}
+				.is-mobile-layout #carousel > :nth-child(1) > :nth-child(4n - 3) .card-large-quote {
+					font-size: 15px !important;
+					transform: scale(0.35) !important;
+					width: 265% !important;
+					left: -82% !important;
+					height: 2.5vw;
+					top: 79% !important;
+				}
+				.is-mobile-layout #carousel .card-lg .card-large-quote {
+					font-size: 17px !important;
+					line-height: 1 !important;
+					transform: scale(0.51) !important;
+					width: 196% !important;
+					left: -48.2% !important;
+					top: auto !important;
+					bottom: 3.5% !important;
+					height: 18% !important;
+					align-items: center !important;
+					justify-content: center !important;
+					box-sizing: border-box !important;
+				}
+				.is-mobile-layout .card-preview .card-large-name {
+					line-height: 0.9 !important;
+				}
+				.is-mobile-layout .card-preview .card-large-quote {
+					top: 78.5% !important;
+					font-size: 15px !important;
+					line-height: 1 !important;
+					transform: scale(0.48) !important;
+					width: 190% !important;
+					left: -45% !important;
+				}
+				.is-mobile-layout .card-preview .card-description {
+					top: 32.5vw !important;
+					transform: scale(0.95) !important;
+					width: 32vw !important;
+					left: 65.2% !important;
+					height: auto !important;
+					max-height: 14vw !important;
+					min-height: 7vw !important;
+				}
+				.is-mobile-layout #carousel .card-description {
+					top: 73.8% !important;
+					line-height: 1.1 !important;
+					transform: scale(0.95) !important;
+					transform-origin: top center !important;
+					width: 40vw !important;
+					left: 30% !important;
+					max-height: 11vw !important;
+					height: auto !important;
+					min-height: 7vw !important;
+				}
+				.is-mobile-layout .card-description > div {
+					top: 0.4vw !important;
+					left: 0.5vw !important;
+					margin-bottom: -2vw !important;
+				}
+				.is-mobile-layout .card-description > h1 {
+					top: 0 !important;
+					margin-bottom: -0.7vw !important;
+					font-size: 1.1vw !important;
+				}
+				.is-mobile-layout .card-description > p {
+					font-size: 1.099vw !important;
+					top: 11% !important;
+				}
+				.is-mobile-layout .card-description-faction {
+					top: 1.2% !important;
+				}
+				.is-mobile-layout .card-preview .card-description > p {
+					font-size: 1.09vw !important;
+				}
+				.is-mobile-layout .card-preview .card-description > h1 {
+					margin-bottom: -0.7vw !important;
+				}
+				.is-mobile-layout #carousel .card-description > h1 {
+					margin-bottom: -0.7vw !important;
+				}
+			`;
+			document.head.appendChild(estiloTextosCartasMovel);
 			
 			if (typeof actualizarPosicionMusicaMovel === "function") {
 				actualizarPosicionMusicaMovel();
@@ -4533,7 +4657,7 @@ top: 85.8%;
     passLoad() {
         load_pass--;
         if (load_pass == -1) {
-            document.getElementById("pass-button").innerHTML = original;
+            document.getElementById("pass-button").textContent = getUIText("pass_btn", "Pass");
             load_pass = load_passT;
             if (game.isPvP()) {
                 game.currPlayer.passRound();
@@ -7527,9 +7651,10 @@ function smallURL(name, ext = "jpg") {
     return imgURL("sm/" + name, ext);
 }
 
-function bottomBgURL() {
-    return imgURL("icons/gwent_bottom_bg", "png");
+function bottomBgURL(isHero = false) {
+  return imgURL(isHero ? "icons/gwent_bottom_bg_hero" : "icons/gwent_bottom_bg", "png");
 }
+
 
 function imgURL(path, ext) {
     return "url('img/" + path + "." + ext + "')";
@@ -7570,10 +7695,12 @@ function getPreviewElem(elem, card, nb = 0) {
         elem.appendChild(factionBand);
     }
 
-    let cardbg = document.createElement("div");
-    cardbg.style.backgroundImage = bottomBgURL();
-    cardbg.classList.add("card-large-bg");
-    elem.appendChild(cardbg);
+let isHeroCard = (c_abilities[0] === "hero" || ("hero" in card && card.hero));
+let cardbg = document.createElement("div");
+cardbg.style.backgroundImage = bottomBgURL(isHeroCard);
+cardbg.classList.add("card-large-bg");
+elem.appendChild(cardbg);
+
 
 
     let cardKey = card.key || Object.keys(card_dict).find(k => card_dict[k] === card || (card_dict[k].filename === card.filename && card_dict[k].name === card.name));
@@ -7895,6 +8022,8 @@ function cancelaClima() {
     }
 }
 
+let mobileHandAlignmentObserver = null;
+
 var iniciou = false,
     isLoaded = false;
 
@@ -7923,14 +8052,42 @@ window.onresize = function () {
     dimensionar();
 }
 
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", dimensionar);
+}
+
 function dimensionar() {
-    var prop = window.innerWidth / window.innerHeight;
-    var dim = document.getElementById("dimensions").offsetHeight;
+    const viewportWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const sceneHeight = viewportWidth * 1080 / 1920;
+    const mobileLandscape = typeof isMobile === "function" && isMobile() && viewportWidth > viewportHeight;
+    const visiblePercent = sceneHeight > 0 ? viewportHeight / sceneHeight * 100 : 100;
+    const lowerScale = mobileLandscape
+        ? Math.max(0.58, Math.min(1, (visiblePercent - 36.5) / 51.5))
+        : 1;
+    const mobileLift = mobileLandscape
+        ? sceneHeight * (1 - lowerScale) * 0.515
+        : 0;
+    const mobileHandLift = mobileLandscape
+        ? sceneHeight * (1 - lowerScale) * 0.385
+        : 0;
+    const handScaleTransition = Math.max(0, Math.min(1, (viewportWidth / viewportHeight - 2.05) / (2.2 - 2.05)));
+    const mobileHandCardScale = mobileLandscape ? 1 - handScaleTransition * 0.10 : 0.90;
+    document.documentElement.style.setProperty("--mobile-lower-scale", lowerScale);
+    document.documentElement.style.setProperty("--mobile-lift", mobileLift + "px");
+    document.documentElement.style.setProperty("--mobile-hand-lift", mobileHandLift + "px");
+    document.documentElement.style.setProperty("--mobile-hand-card-scale", mobileHandCardScale);
+    const dimensions = document.getElementById("dimensions");
+    if (dimensions) dimensions.style.height = sceneHeight + "px";
+    var prop = viewportWidth / viewportHeight;
+    var dim = dimensions ? dimensions.offsetHeight : viewportHeight;
     document.getElementById("very_start_bg2").style.height = prop < 1.8 ? (parseInt(dim * 0.94) - 8) + "px" : "";
     document.getElementById("very_start").style.paddingTop = "";
     document.getElementById("very_start").style.paddingTop = parseInt(
         (document.getElementById("very_start_bg2").offsetHeight - document.getElementById("very_start").offsetHeight) / 2
     ) + "px";
+    if (typeof actualizarPosicionMusicaMovel === "function") actualizarPosicionMusicaMovel();
+    actualizarAlineacionManoPass();
 }
 
 setTimeout(dimensionar(), 300);
@@ -7939,6 +8096,43 @@ function isMobile() {
     if (navigator.userAgentData)
         return navigator.userAgentData.mobile;
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+}
+
+function actualizarAlineacionManoPass() {
+    const root = document.documentElement;
+    const viewportWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const ratio = viewportHeight > 0 ? viewportWidth / viewportHeight : 0;
+    const mobileLandscape = typeof isMobile === "function" && isMobile() && viewportWidth > viewportHeight;
+    const handRow = document.getElementById("hand-row");
+
+    if (mobileLandscape && handRow && !mobileHandAlignmentObserver && typeof MutationObserver === "function") {
+        mobileHandAlignmentObserver = new MutationObserver(() => requestAnimationFrame(actualizarAlineacionManoPass));
+        mobileHandAlignmentObserver.observe(handRow, { childList: true, subtree: true });
+    }
+
+    // Keep the panoramic layout unchanged; taper the anchor adjustment to zero near 2.2:1.
+    if (!mobileLandscape || ratio >= 2.2) {
+        root.style.setProperty("--mobile-hand-anchor-shift", "0px");
+        return;
+    }
+
+    const handCard = handRow ? handRow.querySelector(".card") : null;
+    const passButton = document.getElementById("pass-button");
+    if (!handCard || !passButton || !handCard.getBoundingClientRect().height || !passButton.getBoundingClientRect().height) {
+        root.style.setProperty("--mobile-hand-anchor-shift", "0px");
+        return;
+    }
+
+    const handTop = handCard.getBoundingClientRect().top;
+    const passBottom = passButton.getBoundingClientRect().bottom;
+    const currentShift = parseFloat(getComputedStyle(root).getPropertyValue("--mobile-hand-anchor-shift")) || 0;
+    const unshiftedHandTop = handTop - currentShift;
+    const alignmentShift = passBottom - unshiftedHandTop;
+    const transitionStart = 2.05;
+    const transition = Math.max(0, Math.min(1, (2.2 - ratio) / (2.2 - transitionStart)));
+
+    root.style.setProperty("--mobile-hand-anchor-shift", (alignmentShift * transition) + "px");
 }
 
 
@@ -7962,11 +8156,31 @@ function actualizarPosicionMusicaMovel() {
         let musicToggle = document.getElementById("toggle-music");
         if (musicToggle) {
             if (musicToggle.classList.contains("music-customization")) {
+                musicToggle.style.position = "absolute";
+                musicToggle.style.left = "";
+                musicToggle.style.top = "";
                 musicToggle.style.transform = "translate(-13.9vw, -41.3vw)";
 musicToggle.style.gap = "20px";
                 musicToggle.style.fontSize = "4.0vw";
             } else {
-                musicToggle.style.transform = "translate(-23.5vw, -4.5vw)";
+                const leader = document.getElementById("leader-me");
+                const passButton = document.getElementById("pass-button");
+                const giveupButton = document.getElementById("giveup-button");
+                if (leader && passButton && giveupButton) {
+                    const leaderRect = leader.getBoundingClientRect();
+                    const passParent = passButton.offsetParent;
+                    const passParentTop = passParent ? passParent.getBoundingClientRect().top : 0;
+                    const passTop = leaderRect.top - passParentTop + (window.innerWidth * 0.0005);
+                    passButton.style.top = passTop + "px";
+                    passButton.style.transform = "none";
+                    giveupButton.style.top = (passTop + passButton.offsetHeight - (window.innerWidth * 0.0005)) + "px";
+                    giveupButton.style.transform = "none";
+
+                    musicToggle.style.position = "fixed";
+                    musicToggle.style.left = "2.5vw";
+                    musicToggle.style.top = (leaderRect.top + leaderRect.height / 2 - musicToggle.offsetHeight / 2) + "px";
+                    musicToggle.style.transform = "none";
+                }
 musicToggle.style.gap = "15px";
                 musicToggle.style.fontSize = "4.1vw";
             }

@@ -2828,7 +2828,7 @@ var ext_to_cards = {
         "row": "close",
         "strength": "3",
         "ability": "muster",
-        "filename": "toussaint_knight_1",
+        "filename": "knight_1",
         "count": "1",
         "target": "to_toussaint_knight",
         "quote": "I swear upon the heron you will pay with your own blood."
@@ -2840,7 +2840,7 @@ var ext_to_cards = {
         "row": "close",
         "strength": "3",
         "ability": "muster",
-        "filename": "toussaint_knight_2",
+        "filename": "knight_2",
         "count": "1",
         "target": "to_toussaint_knight",
         "quote": "I swear upon the heron you will pay with your own blood."
@@ -2852,7 +2852,7 @@ var ext_to_cards = {
         "row": "close",
         "strength": "3",
         "ability": "muster",
-        "filename": "toussaint_knight_3",
+        "filename": "knight_3",
         "count": "1",
         "target": "to_toussaint_knight",
         "quote": "I swear upon the heron you will pay with your own blood."
@@ -3596,7 +3596,7 @@ var ext_wh_cards = {
         "row": "close",
         "strength": "3",
         "ability": "bond",
-        "filename": "wild_hunt_warrior_1",
+        "filename": "warrior_1",
         "count": "3",
         "target": "wh_wild_hunt_warrior",
         "quote": "The White Frost is coming."
@@ -3608,7 +3608,7 @@ var ext_wh_cards = {
         "row": "close",
         "strength": "4",
         "ability": "bond",
-        "filename": "wild_hunt_warrior_2",
+        "filename": "warrior_2",
         "count": "1",
         "target": "wh_wild_hunt_warrior",
         "quote": "THe considers it an excellent joke - to split the skulls of the living with the skulls of the dead. "
@@ -3649,7 +3649,7 @@ var ext_wh_cards = {
         "row": "agile_cr",
         "strength": "5",
         "ability": "",
-        "filename": "wild_hunt_rider_1",
+        "filename": "rider_1",
         "count": "2",
         "quote": "First the buffalo horns atop their helms penetrate one's view, then the crest betwixt them."
     },
@@ -3659,7 +3659,7 @@ var ext_wh_cards = {
         "row": "agile_rs",
         "strength": "5",
         "ability": "",
-        "filename": "wild_hunt_rider_2",
+        "filename": "rider_2",
         "count": "2",
         "quote": "The cavalcade of wraiths on undead horses galloping accross the sky."
     },
@@ -3669,7 +3669,7 @@ var ext_wh_cards = {
         "row": "agile_cs",
         "strength": "5",
         "ability": "",
-        "filename": "wild_hunt_rider_3",
+        "filename": "rider_3",
         "count": "2",
         "quote": "They paint the sky with snow and the earth with fire."
     },
@@ -3712,7 +3712,7 @@ var ext_wh_cards = {
         "row": "ranged",
         "strength": "7",
         "ability": "",
-        "filename": "wild_hunt_hound_1",
+        "filename": "hound_1",
         "count": "1",
         "quote": "Cry 'Havoc!', and let slip the dogs of war."
     },
@@ -3722,7 +3722,7 @@ var ext_wh_cards = {
         "row": "ranged",
         "strength": "7",
         "ability": "",
-        "filename": "wild_hunt_hound_2",
+        "filename": "hound_2",
         "count": "1",
         "quote": "Who's a good boy? Well, surely not him."
     },

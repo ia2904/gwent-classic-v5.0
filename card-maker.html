@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Gwent Card Maker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+  <style>
+    @font-face {
+      font-family: 'GwentCustom';
+      src: url('fonts/gwent.ttf') format('truetype');
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      background: #0d0c0a;
+      color: #e6d5b8;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: #14120e;
+      border-bottom: 2px solid #6d5210;
+    }
+    header h1 {
+      margin: 0;
+      font-family: 'GwentCustom', serif;
+      color: goldenrod;
+      font-size: 1.8rem;
+    }
+    .header-actions { display: flex; gap: 10px; }
+    .btn {
+      background: #241d11;
+      color: goldenrod;
+      border: 1px solid #6d5210;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .btn:hover { background: #3b2f1b; }
+    .btn-primary { background: #6d5210; color: #fff; }
+    .workspace {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .controls {
+      flex: 1 1 380px;
+      background: #161410;
+      border: 1px solid #4a3810;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.9rem; color: #b89d68; margin-bottom: 4px; font-weight: bold; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      background: #0d0c0a;
+      border: 1px solid #523e12;
+      border-radius: 5px;
+      color: #fff;
+      font-family: inherit;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .preview-panel {
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #161410;
+      border: 1px solid #4a3810;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card-stage {
+      position: relative;
+      width: 310px;
+      height: 585px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #1b1813;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+border: 3px solid #000;
+    }
+    #prev-art {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 446px;
+      object-fit: cover;
+    }
+    #prev-bottom {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: url('img/icons/gwent_bottom_bg.png') bottom center / contain no-repeat;
+      pointer-events: none;
+    }
+#prev-band {
+  position: absolute;
+  left: 7px;
+  top: 26.5px;
+  width: 87px;
+  height: 395px;
+  background-size: contain;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+#prev-power {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 192px;
+  height: 192px;
+  background-size: contain;
+  background-position: left top;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.is-hero #prev-power {
+  top: -9.3px;
+  left: -10.5px;
+  width: 192px;
+  height: 192px;
+}
+#prev-power-num {
+  position: absolute;
+  top: 33px;
+  left: 33px;
+  width: 56px;
+  text-align: center;
+  font-size: 48px;
+  font-weight: bold;
+  color: #000;
+}
+.is-hero #prev-power-num {
+  top: 33px;
+  left: 33px;
+  color: #fff;
+}
+.prev-icon {
+  position: absolute;
+  left: 11.1px;
+  width: 192px;
+  height: 77px;
+  background-size: contain;
+  background-position: left center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+#prev-row { top: 146px; }
+#prev-ab1 { top: 234px; }
+#prev-ab2 { top: 322px; }
+
+    #prev-name {
+      position: absolute;
+      top: 448px;
+      left: 16px;
+      right: 16px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #26211C;
+      line-height: 1.05;
+    }
+    #prev-quote {
+      position: absolute;
+      top: 495px;
+      left: 18px;
+      right: 18px;
+      text-align: center;
+      font-size: 14px;
+      color: #000;
+      line-height: 1.1;
+    }
+#print-staging {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media print {
+  @page { size: letter landscape; margin: 5mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #fff !important; margin: 0; }
+  header, .workspace { display: none !important; }
+
+  #print-staging {
+    position: static !important;
+    opacity: 1 !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, auto);
+    gap: 2mm;
+    justify-content: center;
+  }
+
+
+  #print-staging .card-stage {
+    width: 310px !important;
+    height: 585px !important;
+    zoom: 0.568 !important;
+    border: 3px solid #000 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+
+  </style>
+
+</head>
+<body>
+  <header>
+    <h1 id="ui-title">GWENT CARD MAKER</h1>
+    <div class="header-actions">
+      <button class="btn" id="btn-lang" onclick="toggleMakerLang()">🌐 ES</button>
+      <a class="btn" href="index.html" id="ui-back">← Volver al juego</a>
+    </div>
+  </header>
+
+<div class="workspace">
+  <div class="controls">
+    <div class="form-group">
+      <label id="lbl-image">Subir imagen propia (JPG / PNG / WEBP)</label>
+      <input type="file" id="inp-image" accept="image/*" onchange="handleImageUpload(event)" />
+    </div>
+<div class="row-2">
+  <div class="form-group">
+    <label id="lbl-faction">Facción</label>
+    <select id="inp-faction" onchange="updatePreview()"></select>
+  </div>
+  <div class="form-group">
+    <label id="lbl-type">Tipo</label>
+    <select id="inp-type" onchange="updatePreview()"></select>
+  </div>
+</div>
+<div class="row-2">
+  <div class="form-group">
+    <label id="lbl-strength">Fuerza</label>
+    <input type="number" id="inp-strength" value="8" min="0" max="99" oninput="updatePreview()" />
+  </div>
+  <div class="form-group">
+    <label id="lbl-row">Fila</label>
+    <select id="inp-row" onchange="updatePreview()"></select>
+  </div>
+</div>
+<div class="row-2">
+  <div class="form-group">
+    <label id="lbl-ab1">Habilidad 1</label>
+    <select id="inp-ab1" onchange="updatePreview()"></select>
+  </div>
+  <div class="form-group">
+    <label id="lbl-ab2">Habilidad 2</label>
+    <select id="inp-ab2" onchange="updatePreview()"></select>
+  </div>
+</div>
+
+    <div class="form-group">
+      <label id="lbl-name">Nombre de la carta</label>
+      <input type="text" id="inp-name" value="Geralt de Rivia" oninput="updatePreview()" />
+    </div>
+    <div class="form-group">
+      <label id="lbl-quote">Frase / Cita</label>
+      <textarea id="inp-quote" rows="2" oninput="updatePreview()">...</textarea>
+    </div>
+    <div class="bulk-box" style="margin-top:16px;padding-top:14px;border-top:1px solid #4a3810">
+      <div class="row-2">
+        <div class="form-group"><label id="lbl-filter-faction">Filtrar</label><select id="inp-filter-faction" onchange="populateCardListByFaction()"></select></div>
+        <div class="form-group"><label id="lbl-template">Cargar</label><select id="inp-template" onchange="loadGameCard(this.value)"></select></div>
+      </div>
+      <label id="lbl-bulk-faction">Descargar facción</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="inp-bulk-faction" style="flex:2"></select>
+<select id="inp-bulk-format" style="flex:1">
+  <option value="sheets">Hojas 3x3 (Imprimir)</option>
+  <option value="individual">Cartas PNG sueltas</option>
+</select>
+
+        <button class="btn btn-primary" id="btn-bulk-download" onclick="downloadFullFaction()">📦 Descargar</button>
+      </div>
+    </div>
+  </div>
+  <div class="preview-panel">
+
+    <div class="card-stage" id="card-stage">
+      <img id="prev-art" src="img/sm/neutral_geralt.jpg" alt="Card Art" />
+      <div id="prev-bottom"></div>
+      <div id="prev-band"></div>
+      <div id="prev-power"><span id="prev-power-num">8</span></div>
+      <div class="prev-icon" id="prev-row"></div>
+      <div class="prev-icon" id="prev-ab1"></div>
+      <div class="prev-icon" id="prev-ab2"></div>
+      <div id="prev-name">Geralt de Rivia</div>
+      <div id="prev-quote">Si eso es lo que hace falta para salvar el mundo, mejor dejar que ese mundo muera.</div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;max-width:340px;margin-top:12px;">
+      <select id="inp-single-format" style="flex:1;">
+        <option value="png">Carta PNG</option>
+        <option value="print">Imprimir</option>
+      </select>
+      <button type="button" class="btn btn-primary" id="btn-download" onclick="downloadCardPNG()" style="flex:2;">⬇ Descargar Carta</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;max-width:340px;margin-top:8px;">
+      <button type="button" class="btn" id="btn-add-sheet" onclick="addCardToPrintSheet()" style="flex:1;">➕ Añadir a hoja (0/10)</button>
+      <button type="button" class="btn btn-primary" id="btn-print-sheet" onclick="printSheet5x2()" style="flex:1;">🖨 Imprimir Hoja</button>
+    </div>
+
+
+    </div>
+  </div>
+</div>
+<div id="print-staging"></div>
+<script src="translations.js"></script>
+<script src="cards.js"></script>
+<script src="abilities.js"></script>
+<script src="factions.js"></script>
+<script src="card-maker.js"></script>
+</body>
+</html>

@@ -3,13 +3,25 @@
 	cursor: url(img/icons/cursor.png), auto;
 }
 
+:root {
+	--scene-height: calc(100vw * 1080 / 1920);
+	--mobile-lower-scale: 1;
+	--mobile-lift: 0px;
+	--mobile-hand-lift: 0px;
+	--mobile-hand-anchor-shift: 0px;
+	--mobile-hand-card-scale: 0.90;
+	--mobile-ui-drop: 2.4vw;
+	--mobile-hand-drop: 3.5vw;
+	--mobile-control-drop: 4.1vw;
+}
+
 html,
 body {
 	width: 100%;
 	height: 100%;
 	margin: 0;
 	padding: 0;
-	overflow-X: visible;
+	overflow: hidden;
 	scrollbar-width: none;
 }
 
@@ -29,7 +41,7 @@ main {
 	width: 100%;
 	height: calc(100vw * 1080 / 1920);
 	background-image: url(img/board.jpg);
-	background-size: 100% auto;
+	background-size: 100% 100%;
 	background-repeat: no-repeat;
 }
 
@@ -138,7 +150,7 @@ div.abs {
 #game-container {
     position: relative;
     width: 100vw;
-    height: calc(100vw * 1080 / 1920);
+    height: var(--scene-height);
     max-height: 100vh;
     max-width: calc(100vh * 1920 / 1080);
     display: flex;
@@ -636,7 +648,9 @@ border-radius: 0.5vw;
 }
 
 #carousel {
-	position: absolute;
+	position: fixed;
+	top: 0;
+	left: 0;
 	width: 100%;
 	height: calc(100vw * 1080 / 1920);
 	z-index: 90;
@@ -1561,7 +1575,7 @@ body[data-lang="es"] .end-lose {
 	position: relative;
 	background-color: rgba(20, 20, 20, .8);
 	width: 3vw;
-	height: 2vw;
+	height: 2.2vw;
 	z-index: 1;
 	color: tan;
 	font-size: 1.3vw;
@@ -1583,6 +1597,171 @@ body[data-lang="es"] .end-lose {
 	height: calc(100vw * 1080 / 1920);
 	background-color: rgba(10, 10, 10, .95);
 	z-index: 85;
+}
+
+.is-mobile-layout #card-deck-title,
+.is-mobile-layout #card-bank-title {
+    position: absolute !important;
+    writing-mode: vertical-rl !important;
+    transform: rotate(180deg) !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    color: #b48c44 !important;
+}
+
+.is-mobile-layout #card-deck-title {
+    left: 91.5% !important;
+    top: 55% !important;
+}
+
+.is-mobile-layout #card-bank-title {
+    left: 6% !important;
+    top: 58% !important;
+}
+
+.is-mobile-layout #carousel {
+	top: -39px !important;
+}
+
+.is-mobile-layout .card-preview .card-lg {
+    top: 2.5vw !important;
+}
+
+.is-mobile-layout #notification-bar {
+    top: 40%;
+}
+
+.is-mobile-layout #button_start {
+    margin-top: -43px !important;
+}
+
+.is-mobile-layout #end-screen button {
+    margin: -6.5% -1% 0;
+}
+
+html.is-mobile-layout,
+html.is-mobile-layout body,
+html.is-mobile-layout #click-background {
+    overflow: hidden !important;
+}
+
+.is-mobile-layout #field-me {
+    top: -3.3% !important;
+}
+
+.is-mobile-layout #field-op {
+    top: -1.5% !important;
+    transform: none !important;
+}
+
+.is-mobile-layout #f5 {
+    transform: translateY(-0.25vw) !important;
+}
+
+.is-mobile-layout #f6 {
+    transform: translateY(-0.5vw) !important;
+}
+
+/* Fit the player's rows, hand and controls into short landscape viewports. */
+@media (orientation: landscape) {
+    .is-mobile-layout #hand-row > .card {
+        width: calc(4.45vw * var(--mobile-hand-card-scale));
+        height: calc(6.35vw * var(--mobile-hand-card-scale));
+    }
+
+    .is-mobile-layout #field-hand {
+        transform: translateY(calc(-2.7vw - var(--mobile-hand-lift) + var(--mobile-hand-drop) + var(--mobile-hand-anchor-shift))) !important;
+    }
+
+    .is-mobile-layout #field-hand {
+        height: calc(13% * var(--mobile-lower-scale));
+    }
+
+    .is-mobile-layout #pass-button {
+        top: calc(79% - var(--mobile-lift) + var(--mobile-control-drop));
+    }
+
+    .is-mobile-layout #giveup-button {
+        top: calc(82.5% - var(--mobile-lift) + var(--mobile-control-drop));
+    }
+}
+
+.is-mobile-layout #gwent-fixed-zoom-toggle {
+    top: 74.4% !important;
+    left: 66% !important;
+}
+
+.is-mobile-layout #carousel.active-zoom-view #gwent-fixed-zoom-toggle {
+    display: none !important;
+}
+
+.is-mobile-layout #very_start {
+    transform: translate(-10px, 20px) !important;
+}
+
+.is-mobile-layout #end-screen > p {
+    top: 48% !important;
+}
+
+.is-mobile-layout .deck-options {
+    font-size: 9.5px;
+    top: 14%;
+}
+
+.is-mobile-layout #deck-customization h1 {
+    font-size: 1.5vw;
+}
+
+.is-mobile-layout #faction-description {
+    font-size: 8.7px;
+    left: 5%;
+    width: 90%;
+}
+
+.is-mobile-layout #change-faction {
+    left: 45.5%;
+}
+
+.is-mobile-layout #select-board {
+    left: 23.5%;
+}
+
+.is-mobile-layout #select-deck {
+    left: 33.5%;
+}
+
+.is-mobile-layout #select-op-deck {
+    left: 57.1%;
+}
+
+.is-mobile-layout #op-deck-name {
+    left: 57.1%;
+    top: 15.9%;
+    color: #cccccc;
+    font-style: italic;
+}
+
+.is-mobile-layout #manage-deck-container {
+    left: 72.4%;
+    top: 14%;
+    position: absolute;
+}
+
+.is-mobile-layout .submenu-item {
+    font-size: 9.5px;
+}
+
+.is-mobile-layout .submenu-horizontal-below {
+    left: -160% !important;
+    gap: 18px !important;
+    padding: 8px 12px !important;
+}
+
+.is-mobile-layout #start-game {
+    top: 85.8%;
+    left: 46%;
+    height: 5%;
+    font-size: 1.2vw;
 }
 
 #faction-title {
@@ -2691,6 +2870,38 @@ color: #b48c44 !important;
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
+}
+
+.is-mobile-layout .drop-container {
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: center !important;
+	height: 100vh !important;
+}
+
+.is-mobile-layout .drop-targets {
+	height: auto !important;
+	max-height: 125px !important;
+	min-height: unset !important;
+	margin-top: -25px !important;
+	margin-bottom: 2px !important;
+}
+
+.is-mobile-layout #drop-bank,
+.is-mobile-layout #drop-deck-top,
+.is-mobile-layout #drop-deck-bottom {
+	transform: scale(0.78) !important;
+	transform-origin: center center !important;
+	max-width: 122% !important;
+	margin-left: -11% !important;
+	margin-right: -11% !important;
+	justify-content: space-around !important;
+}
+
+.is-mobile-layout .drop-line-title {
+	line-height: 1 !important;
+	text-align: center !important;
+	margin-bottom: 1px !important;
 }
 
 .drop-line-title {
